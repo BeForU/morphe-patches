@@ -1,6 +1,6 @@
 # Unified Morphe bundle with Duolingo updates
 
-This repository maintains a complete **Hoodles Morphe Patches (Modded)** bundle containing Duolingo **6.106.7**, the optional **Restore learning reminders** patch and universal **MicroG integration**. Select them from this single source in Morphe Manager; the reminder is off by default. The bundle does not include an APK or the Manager application.
+This repository maintains a complete **Hoodles Morphe Patches (Modded)** bundle containing Duolingo **6.108.3**, the optional **Restore learning reminders** patch and universal **MicroG integration**. Select them from this single source in Morphe Manager; the reminder is off by default. The bundle does not include an APK or the Manager application.
 
 Add `https://github.com/BeForU/morphe-patches` as a remote source or import the bundle locally. The repository's [metadata](../../patches-bundle.json) describes the remote bundle only after the changes are pushed to `main`. Use the original APK and clear duplicate patch selections from other sources. Updating the bundle does not update an already installed app.
 
@@ -21,7 +21,7 @@ runtime classpath; the APK supplies Android framework resources for the engine.
 $bundleVersion = (Get-Content patches-bundle.json -Raw | ConvertFrom-Json).version
 # Set the paths to your original APK, bundle, runtime, and compiled validator.
 & "$JdkHome/bin/java.exe" -Xmx8g -cp "$hostJar;$managerApk;$validatorJar" ValidateKt `
-    $bundle $originalBaseApk $temporaryWork $validationOutput SUPER $bundleVersion 6.106.7
+    $bundle $originalBaseApk $temporaryWork $validationOutput SUPER $bundleVersion 6.108.3
 python tools/duolingo-reminders/verify_distribution.py `
     --loaded-catalog "$validationOutput/bundle-metadata.json"
 ```

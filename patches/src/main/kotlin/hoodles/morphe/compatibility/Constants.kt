@@ -78,7 +78,7 @@ object Compat {
         name = "Duolingo",
         packageName = "com.duolingo",
         appIconColor = 0x58CC02,
-        targets = listOf(AppTarget("6.106.7"))
+        targets = listOf(AppTarget("6.108.3"))
     )
 
     val EGGBUN = Compatibility(

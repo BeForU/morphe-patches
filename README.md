@@ -16,14 +16,14 @@ combinations and device behavior remain untested. The guide patch also passed
 standalone application and DEX checks.
 See [implementation and validation](tools/instagram-guide/README.md).
 
-## Duolingo 6.106.7 and learning reminders
+## Duolingo 6.108.3 and learning reminders
 
 This repository provides one complete **Hoodles Morphe Patches (Modded)** source: Duolingo patches, the optional learning reminder fallback, and universal patches including **MicroG integration** are in the same bundle. No separate Hoodles patch source or reminder add-on is needed. Morphe Manager and an original compatible APK are still required.
 
 [Add this repository to Morphe Manager](https://morphe.software/add-source?github=BeForU/morphe-patches&name=Hoodles%20Morphe%20Patches%20%28Modded%29) · [Bundle metadata](patches-bundle.json) · [Patch catalog](patches-list.json)
 
 1. Add `https://github.com/BeForU/morphe-patches` as a remote source in Morphe Manager, or update it if already added. The source name can be changed using **Sources → Rename**.
-2. Select an original Duolingo **6.106.7** APK and choose **Enable Premium**, **MicroG integration**, and, if wanted, **Restore learning reminders** from this source. The reminder patch is off by default; use Expert mode if needed. Choose SUPER or MAX in the Premium options.
+2. Select an original Duolingo **6.108.3** APK and choose **Enable Premium**, **MicroG integration**, and, if wanted, **Restore learning reminders** from this source. The reminder patch is off by default; use Expert mode if needed. Choose SUPER or MAX in the Premium options.
 3. Disable duplicate Duolingo patches from other sources, then patch the original APK. Updating the source does not modify an already installed app. Keep learning notifications enabled in both Duolingo and Android.
 
 A local `.mpp` can also be imported, but local sources do not update automatically. The endpoint and download link above describe the version actually published on the repository's `main` branch; changes in an unpushed checkout are not available remotely.

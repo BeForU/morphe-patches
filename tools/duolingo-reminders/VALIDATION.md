@@ -1,4 +1,27 @@
-# Bundle validation — 2026-11-27
+# Bundle validation — 2026-12-18
+
+## Duolingo 6.108.3 / 1.47.0-mod.10
+
+- The supplied Duolingo 6.108.3 (2514) APKM has SHA-256
+  `6d1a494db70b0da0a5bf92cb7db4294030f6be03be87f09d44c258805d91b1bb`.
+  Its base APK has SHA-256 `2373d6145c3ecc93ea94616d490096f5492d6c5128450f66ff563a6bdac23959`.
+  APK signature verification succeeded; its certificate SHA-256 is
+  `1233ff6de4c70ef4d7deae54af15b167fc7cfd2539517bd2175870f3cb771731`,
+  the same certificate verified on the earlier original APK.
+- `dist/patches-1.47.0-mod.10.mpp` has SHA-256
+  `2b924644387bc3fb19cc94de9d3c298f8fff4942d50a240937d1598a8da1db5a`.
+  It was built from the complete checkout using pinned public Morphe build
+  dependencies, without an upstream Hoodles patch bundle. The generated
+  catalog contains 80 patches and eight reminder coordinator scenarios passed.
+- Manager 2.0.0's JVM patcher applied all five Duolingo patches and
+  MicroG together to the supplied base for SUPER and MAX. Each run serialized
+  35 DEX files and rebuilt resources. Reminder hook and Firebase identity
+  bytecode audits passed for both. Both loaded catalogs match the local
+  distribution metadata. The existing fingerprints worked on this APK; the
+  Duolingo source change only updates its declared compatibility version.
+- No device was connected during this update. App startup, login, server-side
+  Premium/MAX functions and actual notification delivery were not tested.
+  The historical local notification background-service limitation below remains.
 
 ## Duolingo 6.106.7 / 1.47.0-mod.9
 

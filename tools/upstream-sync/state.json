@@ -1,10 +1,10 @@
 {
   "upstream_commit": "e9c942640130c809fcb908332bf7dc56d59cf86f",
   "upstream_version": "1.47.0",
-  "version": "1.47.0-mod.11",
+  "version": "1.47.0-mod.12",
   "build_mode": "full-source",
   "release_commit": "e9c942640130c809fcb908332bf7dc56d59cf86f",
   "release_parity": true,
-  "updated_at": "2026-12-25T12:05:43+00:00",
-  "bundle_sha256": "538aa000601b2d9ab08d372b2f05fdacc72bff6ed87614122bc4cc6f6b4c182d"
+  "updated_at": "2026-12-25T20:09:01+00:00",
+  "bundle_sha256": "2722a4204d932203b84ba311aed1e7aed5a4f80c2fd2804f949bb34412af6128"
 }

@@ -7,22 +7,20 @@ import com.android.tools.smali.dexlib2.immutable.ImmutableClassDef;
 import com.android.tools.smali.dexlib2.writer.pool.DexPool;
 import com.android.tools.smali.dexlib2.writer.io.MemoryDataStore;
 
-/** Checks the emitted DEX, including every unchanged method in the two touched classes. */
+/** Checks the patched methods and compares every other method in their classes. */
 public class VerifyDex {
-    static final Map<String, Set<String>> TARGETS = Map.of(
-        "LX/02Yd;", Set.of("A09", "A04"), "LX/04QD;", Set.of("GwE"));
-    static Map<String, ClassDef> load(File file) throws Exception {
+    static Map<String, ClassDef> load(File file, Set<String> types) throws Exception {
         var result = new HashMap<String, ClassDef>();
         var container = DexFileFactory.loadDexContainer(file, Opcodes.getDefault());
         for (var entry : container.getDexEntryNames())
             for (var cls : container.getEntry(entry).getDexFile().getClasses())
-                if (TARGETS.containsKey(cls.getType())) result.put(cls.getType(), cls);
+                if (types.contains(cls.getType())) result.put(cls.getType(), cls);
         return result;
     }
-    static byte[] unchanged(ClassDef cls) throws Exception {
+    static byte[] unchanged(ClassDef cls, Set<String> changed) throws Exception {
         var methods = new ArrayList<Method>();
         for (var method : cls.getMethods())
-            if (!TARGETS.get(cls.getType()).contains(method.getName())) methods.add(method);
+            if (!changed.contains(method.getName())) methods.add(method);
         var filtered = new ImmutableClassDef(cls.getType(), cls.getAccessFlags(), cls.getSuperclass(),
             cls.getInterfaces(), cls.getSourceFile(), cls.getAnnotations(), cls.getFields(), methods);
         var pool = new DexPool(Opcodes.getDefault());
@@ -32,15 +30,24 @@ public class VerifyDex {
         return store.getData();
     }
     public static void main(String[] args) throws Exception {
-        var original = load(new File(args[0]));
-        var patched = load(new File(args[1]));
-        if (original.size() != 2 || patched.size() != 2) throw new AssertionError("Missing classes");
+        var targets = switch (args[2]) {
+            case "452.1.0.53.64" -> Map.of(
+                "LX/02Yd;", Set.of("A09", "A04"), "LX/04QD;", Set.of("GwE"), "LX/0AIa;", Set.of("onClick"));
+            case "458.0.0.58.163" -> Map.of(
+                "LX/089i;", Set.of("A09", "A04"), "LX/09WN;", Set.of("H9d"), "LX/0Fzw;", Set.of("onClick"));
+            default -> throw new IllegalArgumentException("Unknown Instagram version: " + args[2]);
+        };
+        var original = load(new File(args[0]), targets.keySet());
+        var patched = load(new File(args[1]), targets.keySet());
+        if (original.size() != targets.size() || patched.size() != targets.size())
+            throw new AssertionError("Missing classes");
         int verified = 0;
-        for (var type : TARGETS.keySet()) {
-            if (!Arrays.equals(unchanged(original.get(type)), unchanged(patched.get(type))))
+        for (var type : targets.keySet()) {
+            var changed = targets.get(type);
+            if (!Arrays.equals(unchanged(original.get(type), changed), unchanged(patched.get(type), changed)))
                 throw new AssertionError("Unrelated methods or class metadata changed: " + type);
             for (var method : patched.get(type).getMethods()) {
-                if (!TARGETS.get(type).contains(method.getName())) continue;
+                if (!changed.contains(method.getName())) continue;
                 var instructions = method.getImplementation().getInstructions().iterator();
                 var first = instructions.next();
                 if (method.getName().equals("A09")) {
@@ -60,6 +67,6 @@ public class VerifyDex {
             }
             System.out.println("UNCHANGED: all other methods and class metadata in " + type);
         }
-        if (verified != 3) throw new AssertionError("Expected exactly three patched methods");
+        if (verified != 4) throw new AssertionError("Expected exactly four patched methods");
     }
 }

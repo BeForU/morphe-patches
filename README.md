@@ -1,20 +1,17 @@
 # Hoodles Morphe Patches (Modded)
 
-## Instagram swipe-up guide (with Piko)
+## Instagram UI patches (with Piko)
 
-This remote source includes the opt-in **Hide swipe up guide** patch for
-Instagram **452.1.0.53.64**. Update this source in Morphe Manager, then select
-this patch alongside the Instagram patches you want from Piko. Leave
-**Disable Reels scrolling** off to preserve manual swiping. The guide patch
-does not change touch handling or normal scrolling.
+Update **Hoodles Morphe Patches (Modded)** to **1.47.0-mod.11** in Morphe
+Manager. The source offers **Hide swipe up guide** and **Disable story tray
+follow button** for Instagram **458.0.0.58.163** (ARM64, build **386421780**)
+and **452.1.0.53.64**. For 458, select the patches alongside Piko **3.13.0**.
+Both are off by default. The tray patch keeps the button visible and prevents
+it from following the suggested account. Piko's **Hide follow button →
+Stories** setting controls the button inside the story viewer.
 
-Use a Piko **pre-release** supporting **452.1.0.53.64**; Piko's stable source
-currently targets an older version. Joint application with Piko **3.11.0-dev.3**
-(`Add settings`, `Disable ads`, `Disable video autoplay`) passed patch execution,
-resource compilation and DEX generation on the supplied APK. Other Piko patch
-combinations and device behavior remain untested. The guide patch also passed
-standalone application and DEX checks.
-See [implementation and validation](tools/instagram-guide/README.md).
+See the [published patch catalog](patches-list.json) and
+[build and validation instructions](tools/instagram-guide/README.md).
 
 ## Duolingo 6.108.3 and learning reminders
 

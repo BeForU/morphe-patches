@@ -1,32 +1,38 @@
 import app.morphe.engine.patches.PatchBundleLoader
 import app.morphe.patcher.Patcher
 import app.morphe.patcher.PatcherConfig
-import app.morphe.patcher.dex.BytecodeMode
+import app.morphe.patcher.apk.ApkMerger
 import java.io.File
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.flow.collect
 
 fun main(args: Array<String>) = runBlocking {
-    val patches = PatchBundleLoader.loadFlat(listOf(File(args[0])))
-    check(patches.size == 1)
-    val patch = patches.single()
-    check(patch.name == "Hide swipe up guide" && !patch.default)
-    val compat = patch.compatibility!!.single()
-    check(compat.packageName == "com.instagram.android")
-    check(compat.targets.single().version == "452.1.0.53.64")
-    check(PatchBundleLoader.extractVersion(File(args[0])) == "1.0.0")
-    println("BUNDLE: metadata, target version and opt-in selection OK")
-    Patcher(PatcherConfig(File(args[1]), temporaryFilesPath = File(args[2]),
-        useBytecodeMode = BytecodeMode.STRIP_SAFE)).use { patcher ->
-        patcher += patches.toSet()
+    require(args.size in 4..5) { "Usage: ValidateKt BUNDLE APK_OR_APKM INSTAGRAM_VERSION OUTPUT_DIR [PIKO_BUNDLE]" }
+    val localNames = setOf("Hide swipe up guide", "Disable story tray follow button")
+    val pikoNames = setOf("Add settings", "Hide follow button")
+    val version = args[2]
+    fun load(file: File, names: Set<String>) = PatchBundleLoader.loadFlat(listOf(file)).filter { patch ->
+        patch.name in names && patch.compatibility.orEmpty().any {
+            it.packageName == "com.instagram.android" && it.targets.any { target -> target.version == version }
+        }
+    }.also { check(it.map { patch -> patch.name }.toSet() == names) }
+
+    val local = load(File(args[0]), localNames)
+    check(local.none { it.default })
+    val piko = args.getOrNull(4)?.let { load(File(it), pikoNames) }.orEmpty()
+    val source = File(args[1])
+    val output = File(args[3]).apply { mkdirs() }
+    val apk = if (source.extension.equals("apkm", ignoreCase = true)) {
+        ApkMerger().mergeBundle(source, output.resolve("merge")).apk
+    } else source
+
+    Patcher(PatcherConfig(apkFile = apk, temporaryFilesPath = output.resolve("patcher"))).use { patcher ->
+        patcher += (local + piko).toSet()
         patcher().collect { result ->
             result.exception?.let { throw it }
             println("PATCH: ${result.patch.name}: OK")
         }
-        val output = File(args[3]).apply { mkdirs() }
-        patcher.get().dexFiles.forEach { dex ->
-            dex.stream.use { input -> output.resolve(dex.name).outputStream().use { input.copyTo(it) } }
-        }
-        println("DEX output: ${output.absolutePath}")
+        patcher.writeApk(output.resolve("patched.apk"))
+        println("APK rebuild succeeded: ${output.absolutePath}")
     }
 }

@@ -92,12 +92,17 @@ def verify(root: Path, loaded_catalog: Path | None = None) -> None:
     }
     assert DUOLINGO_PATCHES <= set(duolingo), "Missing required Duolingo patches"
     assert duolingo["Restore learning reminders"]["default"] is False
-    guide_source = root / "patches/src/main/kotlin/hoodles/morphe/patches/instagram/scrollnux/HideSwipeUpGuidePatch.kt"
-    if guide_source.is_file():
-        guides = [patch for patch in patches if patch["name"] == "Hide swipe up guide"]
-        assert len(guides) == 1 and guides[0]["default"] is False, "Missing opt-in Instagram swipe guide patch"
-        assert any(package["packageName"] == "com.instagram.android"
-                   for package in guides[0]["compatiblePackages"]), "Incorrect Instagram package"
+    for name in ("Hide swipe up guide", "Disable story tray follow button"):
+        matches = [patch for patch in patches if patch["name"] == name]
+        assert len(matches) == 1 and matches[0]["default"] is False, f"Missing opt-in Instagram patch: {name}"
+        [package] = matches[0]["compatiblePackages"]
+        assert package["packageName"] == "com.instagram.android"
+        assert package["apkFileType"] == "APKM"
+        targets = {target["version"]: target for target in package["targets"]}
+        assert "452.1.0.53.64" in targets, f"Missing original Instagram support: {name}"
+        current = targets["458.0.0.58.163"]
+        assert current["versionCodes"] == {"ARM64_V8A": 386421780}
+        assert current["minSdk"] == 28
     universal = {patch["name"] for patch in patches if patch["compatiblePackages"] is None}
     assert UNIVERSAL_PATCHES <= universal, "Required universal patches must be in the same source"
     if loaded_catalog:

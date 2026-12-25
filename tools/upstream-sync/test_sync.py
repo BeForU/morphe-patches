@@ -62,6 +62,7 @@ class MergeFixture(unittest.TestCase):
         self.put(self.fork, sync.CUSTOM[2], "upstream compatibility=1\n" + "shared code\n" * 10 + "custom FIS dependency\n")
         self.put(self.fork, sync.CUSTOM[3], "custom FIS original identity helpers\n")
         self.put(self.fork, sync.CUSTOM[4], "custom Instagram swipe guide patch\n")
+        self.put(self.fork, sync.CUSTOM[5], "custom Instagram story tray follow patch\n")
         self.commit(self.fork, "fork customization")
         self.head = command(self.fork, "rev-parse", "HEAD")
         self.plan_path = self.directory / "plan.json"
@@ -157,7 +158,7 @@ class MergeFixture(unittest.TestCase):
     def test_firebase_identity_change_is_blocked(self):
         self.assert_microg_upstream_change_is_blocked(sync.CUSTOM[3])
 
-    def test_required_microg_files_cannot_disappear_from_git_index(self):
+    def test_required_custom_files_cannot_disappear_from_git_index(self):
         for path in sync.CUSTOM[2:]:
             with self.subTest(path=path):
                 self.assertIn(path, sync.custom_hashes(self.fork))
@@ -264,6 +265,7 @@ class MergeFixture(unittest.TestCase):
         catalog.write_text(json.dumps({"version": version, "patches": [
             {"name": "Restore learning reminders", "default": False},
             {"name": "Hide swipe up guide", "default": False},
+            {"name": "Disable story tray follow button", "default": False},
         ]}))
         return bundle, catalog
 
@@ -271,10 +273,10 @@ class MergeFixture(unittest.TestCase):
         plan = self.prepare(rebuild=True)
         bundle, catalog = self.built_fixture(plan["version"])
         value = json.loads(catalog.read_text())
-        value["patches"] = [p for p in value["patches"] if p["name"] != "Hide swipe up guide"]
+        value["patches"] = [p for p in value["patches"] if p["name"] != "Disable story tray follow button"]
         catalog.write_text(json.dumps(value))
         before = (self.fork / "patches-bundle.json").read_bytes()
-        with self.assertRaisesRegex(sync.SyncError, "Hide swipe up guide"):
+        with self.assertRaisesRegex(sync.SyncError, "Disable story tray follow button"):
             sync.finalize(self.fork, self.plan_path, bundle, catalog, "full-source")
         self.assertEqual((self.fork / "patches-bundle.json").read_bytes(), before)
         self.assertFalse((self.fork / "dist").exists())

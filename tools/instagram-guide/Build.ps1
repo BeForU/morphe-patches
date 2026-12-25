@@ -11,7 +11,7 @@ $ErrorActionPreference = 'Stop'
 $repo = (Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
 $build = Join-Path $repo 'work/instagram/bundle-build'
 New-Item -ItemType Directory -Force $build, "$build/dex" | Out-Null
-if (-not $OutputPath) { $OutputPath = Join-Path $repo 'dist/instagram-guide-1.0.0.mpp' }
+if (-not $OutputPath) { $OutputPath = Join-Path $repo 'dist/instagram-ui-patches-1.1.0.mpp' }
 $java = Join-Path $JdkHome 'bin/java.exe'
 $jar = Join-Path $JdkHome 'bin/jar.exe'
 function Invoke-Checked([string]$Executable, [string[]]$Arguments) {
@@ -19,14 +19,14 @@ function Invoke-Checked([string]$Executable, [string[]]$Arguments) {
     if ($LASTEXITCODE -ne 0) { throw "$Executable exited with $LASTEXITCODE" }
 }
 $compiler = (Get-ChildItem -LiteralPath "$GradleHome/lib" -Filter '*.jar').FullName -join [IO.Path]::PathSeparator
-$source = Join-Path $repo 'patches/src/main/kotlin/hoodles/morphe/patches/instagram/scrollnux/HideSwipeUpGuidePatch.kt'
+$sources = @(Get-ChildItem -LiteralPath (Join-Path $repo 'patches/src/main/kotlin/hoodles/morphe/patches/instagram') -Recurse -File -Filter '*.kt' | Sort-Object FullName | Select-Object -ExpandProperty FullName)
 $patchJar = Join-Path $build 'instagram-guide.jar'
-Invoke-Checked $java @('-cp', $compiler, 'org.jetbrains.kotlin.cli.jvm.K2JVMCompiler', '-no-stdlib', '-no-reflect', '-jvm-target', '17', '-module-name', 'instagram_guide', '-classpath', $DesktopJar, '-d', $patchJar, $source)
+Invoke-Checked $java (@('-cp', $compiler, 'org.jetbrains.kotlin.cli.jvm.K2JVMCompiler', '-no-stdlib', '-no-reflect', '-jvm-target', '17', '-module-name', 'instagram_patches', '-classpath', $DesktopJar, '-d', $patchJar) + $sources)
 Invoke-Checked $java @('-cp', $R8Jar, 'com.android.tools.r8.D8', '--release', '--min-api', '26', '--lib', $AndroidJar, '--classpath', $DesktopJar, '--output', "$build/dex", $patchJar)
 @"
-Name: Instagram swipe guide patch
-Description: Disable swipe onboarding guides and automatic peek bounce
-Version: 1.0.0
+Name: Instagram UI patches
+Description: Optional, scoped changes for the Instagram viewer and story tray
+Version: 1.1.0
 Patcher-Version: 1.14.1
 License: GPLv3
 

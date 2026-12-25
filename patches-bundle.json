@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-18T08:29:09",
-  "description": "# 1.47.0-mod.10\n\n* Support Duolingo 6.108.3 with a single bundle, including MicroG and optional learning reminders.\n* Built from the complete local source without a Hoodles release bundle.",
-  "download_url": "https://raw.githubusercontent.com/BeForU/morphe-patches/main/dist/patches-1.47.0-mod.10.mpp",
+  "created_at": "2026-12-25T12:05:43",
+  "description": "# 1.47.0-mod.11\n\n* Support Instagram 458.0.0.58.163 (ARM64) in Hide swipe up guide.\n* Add the optional Disable story tray follow button patch.\n* Keep support for Instagram 452.1.0.53.64 and Duolingo 6.108.3.",
+  "download_url": "https://raw.githubusercontent.com/BeForU/morphe-patches/main/dist/patches-1.47.0-mod.11.mpp",
   "page_url": "https://github.com/BeForU/morphe-patches",
-  "version": "1.47.0-mod.10"
+  "version": "1.47.0-mod.11"
 }

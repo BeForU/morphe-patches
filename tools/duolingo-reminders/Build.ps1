@@ -1,5 +1,5 @@
 <#
-Build the full Manager bundle without GitHub Packages credentials.
+Historical release overlay for a matching Patcher API. Run :patches:preparePatcherTools first.
 Requires JDK 21, Android SDK platform 36, and a Gradle 9.7.1
 distribution (for its Kotlin 2.4.0 compiler). The pinned upstream
 bundle supplies unchanged patches, shared libraries and embedded extensions.
@@ -14,8 +14,7 @@ param(
     [Parameter(Mandatory)][string]$GradleHome,
     [string]$BundleVersion,
     [string]$OutputPath,
-    [string]$DesktopJar,
-    [string]$PatchesLibraryJar,
+    [string]$RuntimeDirectory = (Join-Path $PSScriptRoot '../../patches/build/patcher-tools'),
     [string]$R8Jar,
     [string]$UpstreamBundle,
     [string]$CatalogPath
@@ -61,10 +60,21 @@ $androidJar = Join-Path $AndroidSdk 'platforms/android-36/android.jar'
 foreach ($required in @($java, $javac, $jar, $androidJar)) {
     if (-not (Test-Path -LiteralPath $required)) { throw "Missing prerequisite: $required" }
 }
-$DesktopJar = Get-Asset $DesktopJar 'morphe-desktop-1.17.0-all.jar' 'https://github.com/MorpheApp/morphe-desktop/releases/download/v1.17.0/morphe-desktop-1.17.0-all.jar' '8cf6a9eab4ee9dab146bddc24681897851564f53116baec11f36ba2fa2f589be'
-$PatchesLibraryJar = Get-Asset $PatchesLibraryJar 'morphe-patches-library-1.8.0-dev.1.jar' 'https://github.com/MorpheApp/morphe-patches-library/releases/download/v1.8.0-dev.1/morphe-patches-library-1.8.0-dev.1.jar' '7f17ab3893d5f0b3da932d9e5ad63ca8114a3bcf59f751195ff4f999e2fefd82'
+$runtime = & (Join-Path $PSScriptRoot '../Get-PatcherRuntime.ps1') $RuntimeDirectory
 $d8 = Get-Asset $R8Jar 'r8-9.4.34.jar' 'https://dl.google.com/dl/android/maven2/com/android/tools/r8/9.4.34/r8-9.4.34.jar' '3a358220d5d33623543080e9b34841d1d20f708683c1504926f8cf77e9884695'
 $UpstreamBundle = Get-Asset $UpstreamBundle "patches-$($upstream.version).mpp" $upstream.download_url $upstream.sha256
+# The manifest controls fingerprint and resource behavior for the entire bundle.
+# Never relabel older compiled patches with the new API version.
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+$archive = [IO.Compression.ZipFile]::OpenRead($UpstreamBundle)
+try {
+    $reader = [IO.StreamReader]::new($archive.GetEntry('META-INF/MANIFEST.MF').Open())
+    try { $manifestText = $reader.ReadToEnd() } finally { $reader.Dispose() }
+    $target = [regex]::Match($manifestText, '(?m)^Patcher-Version: (\S+)').Groups[1].Value
+    if ($target -ne $runtime.Version) {
+        throw "Upstream targets Patcher $target. Build from source for Patcher $($runtime.Version)."
+    }
+} finally { $archive.Dispose() }
 # The compiler expects a .jar suffix for classpath entries.
 $upstreamJar = Join-Path $work 'upstream.jar'
 Copy-Item -LiteralPath $UpstreamBundle -Destination $upstreamJar
@@ -88,12 +98,12 @@ $kotlinSources = @(Get-ChildItem (Join-Path $repo 'patches/src/main/kotlin/hoodl
 $kotlinSources += @(Get-ChildItem (Join-Path $repo 'patches/src/main/kotlin/hoodles/morphe/patches/all/microg') -Recurse -Filter '*.kt' | Sort-Object FullName | Select-Object -ExpandProperty FullName)
 $kotlinSources += @(Get-ChildItem (Join-Path $repo 'patches/src/main/kotlin/hoodles/morphe/patches/instagram') -Recurse -File -Filter '*.kt' | Sort-Object FullName | Select-Object -ExpandProperty FullName)
 $kotlinSources += Join-Path $repo 'patches/src/main/kotlin/hoodles/morphe/compatibility/Constants.kt'
+$kotlinSources += Join-Path $repo 'patches/src/main/kotlin/hoodles/morphe/util/FingerprintUtils.kt'
 $overlayJar = Join-Path $work 'duolingo-overlay.jar'
-$compileClasspath = @($upstreamJar, $DesktopJar, $PatchesLibraryJar) -join [IO.Path]::PathSeparator
+$compileClasspath = @($upstreamJar, $runtime.Classpath) -join [IO.Path]::PathSeparator
 Invoke-Checked $java (@('-cp', $compilerClasspath, 'org.jetbrains.kotlin.cli.jvm.K2JVMCompiler', '-no-stdlib', '-no-reflect', '-jvm-target', '17', '-module-name', 'duolingo_overlay', "-Xfriend-paths=$upstreamJar", '-classpath', $compileClasspath, '-d', $overlayJar) + $kotlinSources)
 # Copy the official JVM classes/resources while dropping every superseded class
 # and the old root DEX. Never merge two DEX files containing the same classes.
-Add-Type -AssemblyName System.IO.Compression.FileSystem
 $patchJar = Join-Path $work 'patch.jar'
 $merged = [IO.Compression.ZipFile]::Open($patchJar, [IO.Compression.ZipArchiveMode]::Create)
 try {
@@ -102,11 +112,13 @@ try {
         try {
             foreach ($entry in $archive.Entries) {
                 $name = $entry.FullName
-                if ($name.EndsWith('/') -or $name -eq 'META-INF/MANIFEST.MF') { continue }
+                if ($name.EndsWith('/') -or $name -in @('META-INF/MANIFEST.MF', 'META-INF/morphe/patch-classes')) { continue }
                 if ($inputArchive -eq $upstreamJar -and (
                     $name -match '^classes[0-9]*\.dex$' -or
                     $name.StartsWith('hoodles/morphe/patches/duolingo/') -or
                     $name.StartsWith('hoodles/morphe/patches/all/microg/') -or
+                    $name.StartsWith('hoodles/morphe/patches/instagram/') -or
+                    $name -eq 'hoodles/morphe/util/FingerprintUtilsKt.class' -or
                     $name.StartsWith('hoodles/morphe/compatibility/') -or
                     $name -match '^META-INF/[^/]+\.(SF|RSA|DSA)$'
                 )) { continue }
@@ -142,7 +154,7 @@ try {
     }
 }
 finally { $classInput.Dispose(); $classOutput.Dispose() }
-Invoke-Checked $java @('-cp', $d8, 'com.android.tools.r8.D8', '--release', '--min-api', '26', '--lib', $androidJar, '--classpath', $DesktopJar, '--output', $patchDex, $classesJar)
+Invoke-Checked $java (@('-cp', $d8, 'com.android.tools.r8.D8', '--release', '--min-api', '26', '--lib', $androidJar, '--output', $patchDex) + $runtime.D8Arguments + $classesJar)
 $manifest = Join-Path $work 'MANIFEST.MF'
 @"
 Name: Hoodles Morphe Patches (Modded)
@@ -154,7 +166,7 @@ Author: Hoo-dles, BeForU
 Contact: https://github.com/BeForU/morphe-patches/issues
 Website: https://github.com/BeForU/morphe-patches
 License: GPLv3
-Patcher-Version: 1.14.1
+Patcher-Version: $($runtime.Version)
 
 "@ | Set-Content -LiteralPath $manifest -Encoding ascii
 Invoke-Checked $jar @('--update', '--file', $patchJar, '--manifest', $manifest, '--date=2026-10-22T00:00:00Z', '-C', $patchDex, '.')
@@ -171,7 +183,7 @@ Copy-Item -LiteralPath $finalJar -Destination $OutputPath
 if ($CatalogPath) {
     # Describe the classes actually loaded from this bundle. Reusing a previous
     # release's catalog would silently omit newly added upstream patches.
-    & (Join-Path $PSScriptRoot 'Export-Catalog.ps1') -JdkHome $JdkHome -GradleHome $GradleHome -BundlePath $OutputPath -OutputPath $CatalogPath -ExpectedVersion $BundleVersion -DesktopJar $DesktopJar
+    & (Join-Path $PSScriptRoot 'Export-Catalog.ps1') -JdkHome $JdkHome -GradleHome $GradleHome -BundlePath $OutputPath -OutputPath $CatalogPath -ExpectedVersion $BundleVersion -RuntimeDirectory $RuntimeDirectory
 }
 Get-FileHash -LiteralPath $OutputPath -Algorithm SHA256
 Write-Output "Bundle: $OutputPath"

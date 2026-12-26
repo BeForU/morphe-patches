@@ -10,9 +10,10 @@ import app.morphe.patcher.literal
 import app.morphe.patcher.opcode
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
+import hoodles.morphe.util.stringsContaining
 
 object PurchaseUiStateFactoryFingerprint : Fingerprint(
-    strings = listOf("membershipSubscriptionState", "oneTimeMembershipState")
+    strings = stringsContaining("membershipSubscriptionState", "oneTimeMembershipState")
 )
 
 object PurchaseUiStateCtorFingerprint : Fingerprint(

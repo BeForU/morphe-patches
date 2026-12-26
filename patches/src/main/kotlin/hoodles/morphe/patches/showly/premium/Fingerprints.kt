@@ -6,6 +6,7 @@
 package hoodles.morphe.patches.showly.premium
 
 import app.morphe.patcher.Fingerprint
+import hoodles.morphe.util.stringsContaining
 
 object GetVipFingerprint : Fingerprint(
     definingClass = "Lcom/michaldrabik/data_remote/trakt/model/User;",
@@ -14,7 +15,7 @@ object GetVipFingerprint : Fingerprint(
 
 object IsPremiumFingerprint : Fingerprint(
     classFingerprint = Fingerprint(
-        strings = listOf("KEY_PREMIUM", "KEY_SHOW_PREMIUM_EXPIRED", "KEY_SHOW_PAYWALL")
+        strings = stringsContaining("KEY_PREMIUM", "KEY_SHOW_PREMIUM_EXPIRED", "KEY_SHOW_PAYWALL")
     ),
     returnType = "Z"
 )

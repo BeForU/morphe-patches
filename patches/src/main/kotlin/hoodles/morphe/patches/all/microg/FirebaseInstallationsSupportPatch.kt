@@ -3,9 +3,11 @@ package hoodles.morphe.patches.all.microg
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.PatchException
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.classDefForEach
+import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.findMutableMethodOf
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
-import app.morphe.util.findMutableMethodOf
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
@@ -75,7 +77,7 @@ private fun headerKey(code: List<Instruction>, call: Int, exceptionEntries: Set<
 }
 
 /** FIS alone needs the original API-key identity after the APK is signed by Manager. */
-internal val firebaseInstallationsSupportPatch = bytecodePatch {
+internal val firebaseInstallationsSupportPatch = patch {
     dependsOn(microGMetadataPatch)
     execute {
         // Only Duolingo has been validated; preserve other apps' MicroG behavior.

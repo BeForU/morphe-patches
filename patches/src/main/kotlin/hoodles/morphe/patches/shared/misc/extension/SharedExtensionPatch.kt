@@ -9,18 +9,18 @@
 package hoodles.morphe.patches.shared.misc.extension
 
 import app.morphe.patcher.patch.Patch
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.classDefBy
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.all.misc.extension.ExtensionHook
 import app.morphe.patches.all.misc.extension.SHARED_UTILS_EXTENSION_CLASS
-import app.morphe.util.returnEarly
 import java.net.URLDecoder
-import java.util.function.Supplier
 import java.util.jar.JarFile
 
 fun sharedExtensionPatch(
     extensionName: String,
     hook: () -> ExtensionHook,
-    dependsOn: List<Patch<*>> = emptyList()
+    dependsOn: List<Patch> = emptyList()
 ) = createSharedExtensionPatch(
     listOf("shared", extensionName),
     hook,
@@ -31,21 +31,10 @@ fun sharedExtensionPatch(
 private fun createSharedExtensionPatch(
     extensionName: List<String>,
     hook: () -> ExtensionHook,
-    dependsOn: List<Patch<*>>
-) = bytecodePatch {
-    // Check if patcher supports loading multiple extension input streams and warn if not.
-    val supportsMultiDex = runCatching {
-        javaClass.getDeclaredMethod("extendWith", Supplier::class.java)
-    }.isSuccess
-
-    if (supportsMultiDex) {
-        for (name in extensionName) {
-            extendWith("extensions/$name.mpe")
-        }
-    } else {
-        for (name in extensionName.toMutableSet().also { it.add("shared") }) {
-            dependsOn(bytecodePatch { extendWith("extensions/$name.mpe") })
-        }
+    dependsOn: List<Patch>
+) = patch {
+    for (name in extensionName) {
+        extendWith("extensions/$name.mpe")
     }
 
     dependsOn(*dependsOn.toTypedArray())

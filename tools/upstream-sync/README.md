@@ -41,16 +41,15 @@ only after the prepared source and built artifact pass verification.
    Resolve the version and bundle branding to this fork's policy. Real merge
    conflicts and changes to the validated Duolingo targets stop the run for
    manual review rather than publishing a partially merged update.
-3. Attempt a complete source build with
-   `./gradlew codegen :patches:buildAndroid --no-daemon`. GitHub Actions supplies
-   its job token for GitHub Packages read access; credentials are not committed.
-   Bootstrap Gradle 9.7.1's public compiler, use JDK 21 with JDK 17 available
-   for toolchains, and install Android SDK platform 36.
+3. Run `./gradlew codegen` followed by
+   `./gradlew :patches:buildAndroid :patches:preparePatcherTools`.
+   Use Gradle 9.7.1, JDK 21 with JDK 17 available for toolchains, and Android
+   SDK platform 36. The dependencies are public.
 4. If the full source build or catalog export fails, allow the public release
    overlay **only when the official release tag commit equals the exact main
    commit being incorporated**. Its version, URL, and SHA-256 must match the
-   prepared pin. If main contains later commits, the full source build must
-   succeed; an older release binary cannot be published for those commits.
+   prepared pin. The upstream bundle must also target the same Patcher version.
+   The historical 1.x bundle cannot serve as a fallback for the 2.x migration.
 5. Load the completed bundle and export every public patch's actual metadata.
    Run all eight reminder coordinator regression scenarios in either build
    mode. Verify the mod name/version, source URL, Patcher API, required patches,
@@ -114,7 +113,7 @@ Pass the first three values to `sync.py finalize` with the same plan. Finalize
 checks that checkout HEAD, protected reminder files, and validated targets
 still match the preparation before updating release metadata.
 
-For local testing without private registry access, `-ReleaseOverlay` explicitly
-uses the public path but retains the exact main/release commit gate. Optional
+For historical builds, `-ReleaseOverlay` retains both the exact main/release
+commit gate and the Patcher version check. Optional
 `-PublicAssetCache` reuses already downloaded, SHA256-verified dependencies.
 Neither switch bypasses verification or publishes files on its own.

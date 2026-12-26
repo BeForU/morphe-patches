@@ -12,6 +12,7 @@ import app.morphe.patcher.newInstance
 import app.morphe.patcher.opcode
 import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.Opcode
+import hoodles.morphe.util.stringsContaining
 
 object CustomTabsEnabledUsageFingerprint: Fingerprint(
     filters = listOf(
@@ -22,7 +23,7 @@ object CustomTabsEnabledUsageFingerprint: Fingerprint(
 )
 
 object IsExperimentEnabledFingerprint: Fingerprint(
-    strings = listOf("ArticleCustomTabs__use_supported_custom_tabs")
+    strings = stringsContaining("ArticleCustomTabs__use_supported_custom_tabs")
 )
 
 object IsSupportedBrowserFingerprint: Fingerprint(

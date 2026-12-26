@@ -8,9 +8,10 @@ package hoodles.morphe.patches.protonvpn.customdns
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.OpcodesFilter
 import com.android.tools.smali.dexlib2.Opcode
+import hoodles.morphe.util.stringsContaining
 
 object CustomDNSSettingViewStateCtor : Fingerprint(
-    strings = listOf("customDns"),
+    strings = stringsContaining("customDns"),
     filters = OpcodesFilter.opcodesToFilters(
         Opcode.CONST_4,
         Opcode.CONST_4,

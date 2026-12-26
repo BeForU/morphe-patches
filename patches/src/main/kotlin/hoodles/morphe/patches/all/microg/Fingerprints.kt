@@ -12,12 +12,13 @@ import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.methodCall
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
+import hoodles.morphe.util.stringsContaining
 
 internal object GooglePlayUtilityFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
     returnType = "I",
     parameters = listOf("L", "I"),
-    strings = listOf(
+    strings = stringsContaining(
         "This should never happen.",
         "MetadataValueReader",
         "com.google.android.gms",
@@ -36,7 +37,7 @@ internal object IsGooglePlayServicesAvailableFingerprint : Fingerprint(
 internal object IsGooglePlayServicesAvailableProguardFingerprint : Fingerprint(
     returnType = "I",
     parameters = listOf("Landroid/content/Context;", "I"),
-    strings = listOf(
+    strings = stringsContaining(
         " requires Google Play services, but they are missing."
     )
 )
@@ -53,7 +54,7 @@ internal object ServiceCheckFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
     returnType = "V",
     parameters = listOf("L", "I"),
-    strings = listOf("Google Play Services not available")
+    strings = stringsContaining("Google Play Services not available")
 )
 
 internal object GmsCoreSupportFingerprint : Fingerprint(

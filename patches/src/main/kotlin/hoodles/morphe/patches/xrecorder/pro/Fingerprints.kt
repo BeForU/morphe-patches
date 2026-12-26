@@ -11,9 +11,10 @@ import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
 import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.Opcode
+import hoodles.morphe.util.stringsContaining
 
 object GetProUsageFingerprint : Fingerprint(
-    strings = listOf("XRecorder: ", "VIP;"),
+    strings = stringsContaining("XRecorder: ", "VIP;"),
     filters = listOf(
         methodCall(returnType = "Z"),
         opcode(Opcode.MOVE_RESULT),
@@ -23,7 +24,7 @@ object GetProUsageFingerprint : Fingerprint(
 )
 
 object SetDisableAdsUsageFingerprint : Fingerprint(
-    strings = listOf("com.inshot.screenrecorder.week", "com.inshot.screenrecorder.month"),
+    strings = stringsContaining("com.inshot.screenrecorder.week", "com.inshot.screenrecorder.month"),
     parameters = listOf("Z", "Ljava/util/List;"),
     filters = listOf(
         literal(0)

@@ -5,13 +5,13 @@
 
 package hoodles.morphe.patches.xodo.pro
 
-import app.morphe.patcher.patch.bytecodePatch
-import app.morphe.util.returnEarly
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.returnEarly
 import hoodles.morphe.compatibility.Compat
 import hoodles.morphe.patches.xodo.shared.signature.disableSignatureCheckPatch
 
 @Suppress("unused")
-val enableProPatch = bytecodePatch(
+val enableProPatch = patch(
     name = "Enable Pro",
     description = "Enables app features locked behind the subscription paywall."
 ) {

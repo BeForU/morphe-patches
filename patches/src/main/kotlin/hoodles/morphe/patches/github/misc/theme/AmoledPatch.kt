@@ -7,14 +7,15 @@ package hoodles.morphe.patches.github.misc.theme
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
-import app.morphe.patcher.patch.bytecodePatch
-import app.morphe.patcher.patch.resourcePatch
-import app.morphe.util.addInstructionsAtControlFlowLabel
+import app.morphe.patcher.patch.document
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.resourceFile
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.util.findElementByAttributeValue
 import com.android.tools.smali.dexlib2.iface.instruction.formats.Instruction35c
 import hoodles.morphe.compatibility.Compat
 
-val bytecodeOverrides = bytecodePatch {
+val bytecodeOverrides = patch {
     execute {
         val blackLong = "0xFF00000000000000L"
 
@@ -41,7 +42,7 @@ val bytecodeOverrides = bytecodePatch {
 }
 
 @Suppress("unused")
-val amoledPatch = resourcePatch(
+val amoledPatch = patch(
     name = "AMOLED dark theme",
     description = "Changes the default dark theme to use true blacks for AMOLED screens.",
 ) {
@@ -67,7 +68,7 @@ val amoledPatch = resourcePatch(
         }
 
         // Override alternate row styling for Markdown tables
-        val mdCssFile = get("assets/webview/markdown.css", true)
+        val mdCssFile = resourceFile("assets/webview/markdown.css")
         val css = mdCssFile.readText()
         val newCss = css.replace("--tr-alt-background", "--background")
         mdCssFile.writeText(newCss)

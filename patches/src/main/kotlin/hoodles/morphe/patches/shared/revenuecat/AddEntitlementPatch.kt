@@ -1,13 +1,13 @@
 package hoodles.morphe.patches.shared.revenuecat
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import app.morphe.patches.all.misc.extension.ExtensionHook
 import app.morphe.patches.all.misc.extension.activityOnCreateExtensionHook
 import app.morphe.patches.all.misc.extension.sharedExtensionPatch
 
 
-fun getAddEntitlementPatch(entitlementName: String = "premium", activityOnCreateExtensionHook: ExtensionHook = activityOnCreateExtensionHook()) = bytecodePatch {
+fun getAddEntitlementPatch(entitlementName: String = "premium", activityOnCreateExtensionHook: ExtensionHook = activityOnCreateExtensionHook()) = patch {
     val sharedExtensionPatch = sharedExtensionPatch(
         "all/revenuecat",
         activityOnCreateExtensionHook

@@ -7,9 +7,10 @@ package hoodles.morphe.patches.smartlauncher.shared.signature
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.methodCall
+import hoodles.morphe.util.stringsContaining
 
 object SignatureCheckFingerprint : Fingerprint(
-    strings = listOf("Not genuine apk. This may not stop humans but may stop machines."),
+    strings = stringsContaining("Not genuine apk. This may not stop humans but may stop machines."),
     filters = listOf(
         methodCall(
             definingClass = "Ljava/lang/System;",

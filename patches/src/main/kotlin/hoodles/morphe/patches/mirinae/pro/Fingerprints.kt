@@ -6,6 +6,7 @@
 package hoodles.morphe.patches.mirinae.pro
 
 import app.morphe.patcher.Fingerprint
+import hoodles.morphe.util.stringsContaining
 
 object ShouldInterceptRequestFingerprint : Fingerprint(
     name = "shouldInterceptRequest",
@@ -14,7 +15,7 @@ object ShouldInterceptRequestFingerprint : Fingerprint(
 )
 
 object MainActivityOnCreateFingerprint : Fingerprint(
-    classFingerprint = Fingerprint(strings = listOf("dart_entrypoint")),
+    classFingerprint = Fingerprint(strings = stringsContaining("dart_entrypoint")),
     name = "onCreate",
     parameters = listOf("Landroid/os/Bundle;")
 )

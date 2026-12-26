@@ -7,13 +7,13 @@ package hoodles.morphe.patches.protonvpn.splittunneling
 
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import hoodles.morphe.compatibility.Compat
 import hoodles.morphe.patches.protonvpn.shared.misc.unlockfeatures.unlockFeaturesPatch
 
 @Suppress("unused")
-val unlockSplitTunnelingPatch = bytecodePatch(
+val unlockSplitTunnelingPatch = patch(
     name = "Unlock split tunneling",
     description = "Enables the split tunneling feature usually locked behind the Proton Plus paywall."
 ) {

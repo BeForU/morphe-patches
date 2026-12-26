@@ -6,13 +6,12 @@
 package hoodles.morphe.patches.goodreads.ads
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.returnEarly
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.all.misc.extension.activityOnCreateExtensionHook
 import app.morphe.patches.all.misc.extension.sharedExtensionPatch
-import app.morphe.util.returnEarly
 import hoodles.morphe.compatibility.Compat
 
 internal val extensionPatch = sharedExtensionPatch(
@@ -21,7 +20,7 @@ internal val extensionPatch = sharedExtensionPatch(
 )
 
 @Suppress("unused")
-val disableAdsPatch = bytecodePatch(
+val disableAdsPatch = patch(
     name = "Disable ads",
     description = "Disables all ads contained within the UI."
 ) {
@@ -47,7 +46,7 @@ val disableAdsPatch = bytecodePatch(
         val extensionPath = "Lhoodles/morphe/extension/goodreads/ads/DisableAdsPatch;"
 
         SectionListAdSectionFingerprint.method.let {
-            it.addInstructionsWithLabels(
+            it.addInstructions(
                 0,
                 """
                     invoke-static { p1 }, $extensionPath->shouldBlockSection(Ljava/lang/Object;)Z
@@ -59,7 +58,7 @@ val disableAdsPatch = bytecodePatch(
         }
 
         ShouldInterceptRequestFingerprint.method.let {
-            it.addInstructionsWithLabels(
+            it.addInstructions(
                 0,
                 """
                     invoke-static { p2 }, $extensionPath->getBlockedRequest(Landroid/webkit/WebResourceRequest;)Landroid/webkit/WebResourceResponse;

@@ -6,8 +6,9 @@
 package hoodles.morphe.patches.xodo.shared.signature
 
 import app.morphe.patcher.Fingerprint
+import hoodles.morphe.util.stringsContaining
 
 object SignatureCheckFingerprint : Fingerprint(
     parameters = listOf("Lviewer/CompleteReaderMainActivity;"),
-    strings = listOf("UTF_8")
+    strings = stringsContaining("UTF_8")
 )

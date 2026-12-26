@@ -11,6 +11,7 @@ import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.literal
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
+import hoodles.morphe.util.stringsContaining
 
 object IsValidSignatureFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
@@ -29,5 +30,5 @@ object IsCrackedFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
     parameters = listOf("Landroid/content/Context;"),
     returnType = "Z",
-    strings = listOf("Border ID", "GPA.")
+    strings = stringsContaining("Border ID", "GPA.")
 )

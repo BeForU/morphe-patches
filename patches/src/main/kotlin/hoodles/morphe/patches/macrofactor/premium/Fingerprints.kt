@@ -6,9 +6,10 @@
 package hoodles.morphe.patches.macrofactor.premium
 
 import app.morphe.patcher.Fingerprint
+import hoodles.morphe.util.stringsContaining
 
 object BuildCustomerInfoFingerprint : Fingerprint(
     name = "buildCustomerInfo",
     definingClass = "/CustomerInfoFactory;",
-    strings = listOf("subscriptions")
+    strings = stringsContaining("subscriptions")
 )

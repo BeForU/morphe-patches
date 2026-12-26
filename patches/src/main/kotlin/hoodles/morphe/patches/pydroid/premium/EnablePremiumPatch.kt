@@ -6,11 +6,11 @@
 package hoodles.morphe.patches.pydroid.premium
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import hoodles.morphe.compatibility.Compat
 import hoodles.morphe.patches.pydroid.misc.meta.includeOriginalMetadataPatch
 
-val enablePremiumPatch = bytecodePatch(
+val enablePremiumPatch = patch(
     name = "Enable Premium",
     description = "Enables app features locked behind the subscription paywall."
 ) {

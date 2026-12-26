@@ -7,7 +7,7 @@ package hoodles.morphe.patches.duolingo.shared
 
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.PatchException
-import app.morphe.util.getReference
+import app.morphe.patcher.util.getReference
 import app.morphe.util.indexOfFirstInstructionOrThrow
 import app.morphe.util.toStringMethod
 import com.android.tools.smali.dexlib2.Opcode

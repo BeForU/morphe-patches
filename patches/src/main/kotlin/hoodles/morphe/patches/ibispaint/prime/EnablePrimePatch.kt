@@ -5,7 +5,8 @@
 
 package hoodles.morphe.patches.ibispaint.prime
 
-import app.morphe.patcher.patch.rawResourcePatch
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.resourceFile
 import app.morphe.util.byteArrayOf
 import hoodles.morphe.compatibility.Compat
 import hoodles.morphe.util.requireArm64
@@ -14,7 +15,7 @@ import net.fornwall.jelf.ElfSymbol
 import java.io.RandomAccessFile
 
 @Suppress("unused")
-val enablePrimePatch = rawResourcePatch(
+val enablePrimePatch = patch(
     name = "Enable Prime membership",
     description = "Enables app features locked behind the subscription paywall. Requirements: arm64-v8a"
 ) {
@@ -23,7 +24,7 @@ val enablePrimePatch = rawResourcePatch(
     availability(requireArm64())
 
     execute {
-        val lib = get("lib/arm64-v8a/libibispaint.so", true)
+        val lib = resourceFile("lib/arm64-v8a/libibispaint.so")
         val elf = ElfFile.from(lib)
 
         val isFailure = elf.dynamicSymbolTableSection.symbols.first {

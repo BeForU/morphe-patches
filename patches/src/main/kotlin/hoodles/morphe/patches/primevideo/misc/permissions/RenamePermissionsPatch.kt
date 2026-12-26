@@ -6,14 +6,15 @@
 package hoodles.morphe.patches.primevideo.misc.permissions
 
 import app.morphe.patcher.patch.PatchException
-import app.morphe.patcher.patch.resourcePatch
+import app.morphe.patcher.patch.document
+import app.morphe.patcher.patch.patch
 import app.morphe.util.asSequence
 import app.morphe.util.getNode
 import hoodles.morphe.compatibility.Compat
 import org.w3c.dom.Element
 
 @Suppress("unused")
-val renamePermissionsPatch = resourcePatch(
+val renamePermissionsPatch = patch(
     name = "Rename shared permissions",
     description = "Rename certain permissions shared across Amazon apps. " +
             "Applying this patch can fix installation errors, but can also break features in certain apps."

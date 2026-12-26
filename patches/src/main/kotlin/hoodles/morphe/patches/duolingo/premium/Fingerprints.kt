@@ -13,15 +13,16 @@ import app.morphe.patcher.opcode
 import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
+import hoodles.morphe.util.stringsContaining
 
 // Matches LoggedInState.toString()
 object LoggedInStateFingerprint : Fingerprint(
-    strings = listOf("LoggedIn(user=", ")")
+    strings = stringsContaining("LoggedIn(user=", ")")
 )
 
 // Matches User.toString()
 object UserFingerprint : Fingerprint(
-    strings = listOf("User(adsConfig=", ", id=", ", betaStatus=")
+    strings = stringsContaining("User(adsConfig=", ", id=", ", betaStatus=")
 )
 
 object UserIsPaidFieldUsageFingerprint : Fingerprint(
@@ -36,7 +37,7 @@ object UserIsPaidFieldUsageFingerprint : Fingerprint(
 
 object UserHasGoldFieldUsageFingerprint : Fingerprint(
     classFingerprint = Fingerprint(
-        strings = listOf("MaxHooksUserData(isAdmin=")
+        strings = stringsContaining("MaxHooksUserData(isAdmin=")
     ),
     filters = listOf(
         fieldAccess(
@@ -62,7 +63,7 @@ fun getFeatureFingerprint(feature: String) = Fingerprint(
 
 fun getVideoCallTabCtaButtonStateFieldFingerprint(field: String) : Fingerprint {
     return Fingerprint(
-        strings = listOf("VideoCallTabCtaButtonState(userHasMax="),
+        strings = stringsContaining("VideoCallTabCtaButtonState(userHasMax="),
         filters = listOf(
             string(field),
             opcode(Opcode.IGET_BOOLEAN)

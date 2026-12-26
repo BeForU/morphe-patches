@@ -7,18 +7,19 @@ import app.morphe.patcher.patch.AppTarget
 import app.morphe.patcher.patch.Compatibility
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.SupportedAbi.ARM64_V8A
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
+import hoodles.morphe.util.stringsContaining
 
 private object StoryTrayFollowClickFingerprint : Fingerprint(
     name = "onClick",
     returnType = "V",
     parameters = listOf("Landroid/view/View;"),
-    strings = listOf("story_tray", "suggested_reel_pog"),
+    strings = stringsContaining("story_tray", "suggested_reel_pog"),
     custom = { _, classDef -> "Landroid/view/View\$OnClickListener;" in classDef.interfaces }
 )
 
 @Suppress("unused")
-val disableStoryTrayFollowButtonPatch = bytecodePatch(
+val disableStoryTrayFollowButtonPatch = patch(
     name = "Disable story tray follow button",
     description = "Prevents accidental follows from the button on suggested stories in the home story tray.",
     default = false

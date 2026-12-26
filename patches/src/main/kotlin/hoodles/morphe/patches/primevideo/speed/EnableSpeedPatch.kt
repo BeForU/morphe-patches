@@ -6,13 +6,13 @@
 package hoodles.morphe.patches.primevideo.speed
 
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
-import app.morphe.patcher.patch.bytecodePatch
-import app.morphe.util.returnEarly
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.returnEarly
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import hoodles.morphe.compatibility.Compat
 
 @Suppress("unused")
-val playbackSpeedPatch = bytecodePatch(
+val playbackSpeedPatch = patch(
     name = "Enable speed control",
     description = "Enables experimental speed control to the video player.",
 ) {

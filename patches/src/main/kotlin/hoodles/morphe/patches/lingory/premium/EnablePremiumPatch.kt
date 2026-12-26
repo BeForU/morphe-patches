@@ -5,13 +5,13 @@
 
 package hoodles.morphe.patches.lingory.premium
 
-import app.morphe.patcher.patch.rawResourcePatch
+import app.morphe.patcher.patch.patch
 import app.morphe.patches.all.misc.hex.hexPatch
 import hoodles.morphe.compatibility.Compat
 import hoodles.morphe.util.requireArm64
 
 @Suppress("unused")
-val enablePremiumPatch = rawResourcePatch(
+val enablePremiumPatch = patch(
     name = "Enable Premium",
     description = "Enables app features locked behind the subscription paywall. Requirements: arm64-v8a, strict apk version"
 ) {

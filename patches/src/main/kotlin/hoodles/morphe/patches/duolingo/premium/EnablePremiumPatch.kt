@@ -8,10 +8,10 @@ package hoodles.morphe.patches.duolingo.premium
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.stringOption
+import app.morphe.patcher.util.getReference
 import app.morphe.util.fieldByName
-import app.morphe.util.getReference
 import app.morphe.util.indexOfFirstInstructionOrThrow
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
@@ -30,7 +30,7 @@ enum class PremiumVariant {
 }
 
 @Suppress("unused")
-val enablePremiumPatch = bytecodePatch(
+val enablePremiumPatch = patch(
     name = "Enable Premium",
     description = "Enables app features locked behind the subscription paywall. Some features like AI video calls may not work."
 ) {

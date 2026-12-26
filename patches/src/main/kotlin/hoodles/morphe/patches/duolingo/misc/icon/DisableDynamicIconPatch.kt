@@ -5,7 +5,8 @@
 
 package hoodles.morphe.patches.duolingo.misc.icon
 
-import app.morphe.patcher.patch.resourcePatch
+import app.morphe.patcher.patch.document
+import app.morphe.patcher.patch.patch
 import app.morphe.util.asSequence
 import app.morphe.util.removeFromParent
 import hoodles.morphe.compatibility.Compat
@@ -13,7 +14,7 @@ import hoodles.morphe.patches.duolingo.shared.integrity.disableLoginIntegrityPat
 import org.w3c.dom.Element
 
 @Suppress("unused")
-val disableDynamicIconPatch = resourcePatch(
+val disableDynamicIconPatch = patch(
     name = "Disable dynamic app icon",
     description = "Prevents Duolingo from changing the app icon. Only the default icon will be available.",
     default = false

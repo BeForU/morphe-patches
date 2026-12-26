@@ -6,10 +6,11 @@
 package hoodles.morphe.patches.niagara.pro
 
 import app.morphe.patcher.Fingerprint
+import hoodles.morphe.util.stringsContaining
 
 object ProStateClassFingerprint : Fingerprint(
     name = "toString",
-    strings = listOf("E(1=", ", 2=")
+    strings = stringsContaining("E(1=", ", 2=")
 )
 
 fun getProStateConstructorFingerprint() = Fingerprint(

@@ -5,10 +5,10 @@
 
 package hoodles.morphe.patches.nomone.shared.tamper
 
-import app.morphe.patcher.patch.bytecodePatch
-import app.morphe.util.returnEarly
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.returnEarly
 
-val disableAntiTamperPatch = bytecodePatch {
+val disableAntiTamperPatch = patch {
 
     execute {
         IsValidSignatureFingerprint.method.returnEarly(true)

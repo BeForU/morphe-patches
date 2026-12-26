@@ -1,9 +1,14 @@
 # Hoodles Morphe Patches (Modded)
 
+[Bundle 1.47.0-mod.12](dist/patches-1.47.0-mod.12.mpp) targets
+[Morphe Patcher 2.9.1](https://github.com/MorpheApp/morphe-patcher/releases/tag/v2.9.1).
+Use a Manager or CLI with that Patcher version or newer. Import the local
+`.mpp` through **Sources → + → Local** or update the remote source once the
+bundle is on `main`. All 81 patches retain their app targets, options and defaults.
+
 ## Instagram UI patches (with Piko)
 
-Update **Hoodles Morphe Patches (Modded)** to **1.47.0-mod.11** in Morphe
-Manager. The source offers **Hide swipe up guide** and **Disable story tray
+The source offers **Hide swipe up guide** and **Disable story tray
 follow button** for Instagram **458.0.0.58.163** (ARM64, build **386421780**)
 and **452.1.0.53.64**. For 458, select the patches alongside Piko **3.13.0**.
 Both are off by default. The tray patch keeps the button visible and prevents
@@ -25,7 +30,7 @@ This repository provides one complete **Hoodles Morphe Patches (Modded)** source
 
 A local `.mpp` can also be imported, but local sources do not update automatically. The endpoint and download link above describe the version actually published on the repository's `main` branch; changes in an unpushed checkout are not available remotely.
 
-The Hoodles upstream sync is paused. The complete source in this repository can be built independently of that upstream repository and its release bundle; see [standalone build instructions](tools/upstream-sync/STANDALONE.md). The normal build uses Morphe's Gradle plugin and libraries; an alternative builds pinned public sources for those tooling dependencies without GitHub Packages credentials. Neither route requires an older Hoodles patch bundle. Existing historical overlay and sync tools are retained for reference, not required for standalone builds.
+Hoodles upstream sync is paused. The [standalone build](tools/upstream-sync/STANDALONE.md) compiles the complete checkout using public Morphe artifacts or pinned source commits. Both paths work without GitHub Packages credentials or an older Hoodles release.
 
 See [validation results](tools/duolingo-reminders/VALIDATION.md) for the exact APK, patch combinations and device checks performed, including remaining limitations. Older `.mpp` files in `dist` are archives.
 

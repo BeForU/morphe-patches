@@ -8,11 +8,13 @@
 
 package hoodles.morphe.patches.all.microg
 
-import app.morphe.patcher.patch.resourcePatch
+import app.morphe.patcher.patch.document
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.resourceFile
 import org.w3c.dom.Element
 import org.w3c.dom.Node
 
-val gmsCoreSupportResourcePatch = resourcePatch {
+val gmsCoreSupportResourcePatch = patch {
     dependsOn(microGMetadataPatch)
 
     execute {
@@ -78,7 +80,7 @@ val gmsCoreSupportResourcePatch = resourcePatch {
 //                ))
 //            }
 
-            val manifest = get("AndroidManifest.xml")
+            val manifest = resourceFile("AndroidManifest.xml")
             manifest.writeText(
                 transformations.entries.fold(manifest.readText()) { acc, (from, to) ->
                     acc.replace(

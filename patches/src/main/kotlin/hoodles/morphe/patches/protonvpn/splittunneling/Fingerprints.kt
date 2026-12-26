@@ -8,9 +8,10 @@ package hoodles.morphe.patches.protonvpn.splittunneling
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.OpcodesFilter
 import com.android.tools.smali.dexlib2.Opcode
+import hoodles.morphe.util.stringsContaining
 
 object SplitTunnelingSettingViewStateCtor : Fingerprint(
-    strings = listOf("currentModeAppNames"),
+    strings = stringsContaining("currentModeAppNames"),
     filters = OpcodesFilter.opcodesToFilters(
         Opcode.MOVE_OBJECT,
         Opcode.MOVE_FROM16,

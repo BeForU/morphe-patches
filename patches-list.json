@@ -1,6 +1,6 @@
 {
     "NOTE": "Generated from all 81 public patches loaded from the distributed bundle.",
-    "version": "1.47.0-mod.11",
+    "version": "1.47.0-mod.12",
     "patches": [
         {
             "name": "AMOLED dark theme",
@@ -8,7 +8,7 @@
             "default": true,
             "category": null,
             "dependencies": [
-                "BytecodePatch"
+                "Patch"
             ],
             "compatiblePackages": [
                 {
@@ -16,6 +16,7 @@
                     "name": "GitHub",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#000000",
                     "signatures": null,
                     "targets": [
@@ -37,7 +38,7 @@
             "default": false,
             "category": null,
             "dependencies": [
-                "BytecodePatch"
+                "Patch"
             ],
             "compatiblePackages": [
                 {
@@ -45,6 +46,7 @@
                     "name": "SoundCloud",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#000000",
                     "signatures": null,
                     "targets": [
@@ -66,7 +68,7 @@
             "default": true,
             "category": null,
             "dependencies": [
-                "RawResourcePatch"
+                "Patch"
             ],
             "compatiblePackages": [
                 {
@@ -74,6 +76,7 @@
                     "name": "Lingory",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#8F98FF",
                     "signatures": null,
                     "targets": [
@@ -95,7 +98,7 @@
             "default": true,
             "category": null,
             "dependencies": [
-                "RawResourcePatch"
+                "Patch"
             ],
             "compatiblePackages": [
                 {
@@ -103,6 +106,7 @@
                     "name": "SuperChinese",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#F79729",
                     "signatures": null,
                     "targets": [
@@ -172,7 +176,7 @@
             "default": true,
             "category": null,
             "dependencies": [
-                "BytecodePatch"
+                "Patch"
             ],
             "compatiblePackages": [
                 {
@@ -180,6 +184,7 @@
                     "name": "Goodreads",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#EAE2D6",
                     "signatures": null,
                     "targets": [
@@ -207,6 +212,7 @@
                     "name": "Pandora",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#E83040",
                     "signatures": null,
                     "targets": [
@@ -234,6 +240,7 @@
                     "name": "Sofascore",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#374DF5",
                     "signatures": null,
                     "targets": [
@@ -255,7 +262,7 @@
             "default": false,
             "category": null,
             "dependencies": [
-                "BytecodePatch"
+                "Patch"
             ],
             "compatiblePackages": [
                 {
@@ -263,6 +270,7 @@
                     "name": "Duolingo",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#58CC02",
                     "signatures": null,
                     "targets": [
@@ -290,6 +298,7 @@
                     "name": "Instagram",
                     "description": null,
                     "apkFileType": "APKM",
+                    "formFactor": "MOBILE",
                     "appIconColor": null,
                     "signatures": null,
                     "targets": [
@@ -325,8 +334,8 @@
             "default": true,
             "category": null,
             "dependencies": [
-                "BytecodePatch",
-                "BytecodePatch"
+                "Patch",
+                "Patch"
             ],
             "compatiblePackages": [
                 {
@@ -334,6 +343,7 @@
                     "name": "CamScanner",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#19BCAA",
                     "signatures": null,
                     "targets": [
@@ -361,6 +371,7 @@
                     "name": "SoundCloud",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#000000",
                     "signatures": null,
                     "targets": [
@@ -382,7 +393,7 @@
             "default": true,
             "category": null,
             "dependencies": [
-                "RawResourcePatch"
+                "Patch"
             ],
             "compatiblePackages": [
                 {
@@ -390,6 +401,7 @@
                     "name": "SuperChinese",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#F79729",
                     "signatures": null,
                     "targets": [
@@ -411,7 +423,7 @@
             "default": true,
             "category": null,
             "dependencies": [
-                "BytecodePatch"
+                "Patch"
             ],
             "compatiblePackages": [
                 {
@@ -419,6 +431,7 @@
                     "name": "NOMone Desktop",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#52CDFB",
                     "signatures": null,
                     "targets": [
@@ -447,8 +460,8 @@
             "default": true,
             "category": null,
             "dependencies": [
-                "BytecodePatch",
-                "ResourcePatch"
+                "Patch",
+                "Patch"
             ],
             "compatiblePackages": [
                 {
@@ -456,6 +469,7 @@
                     "name": "FotMob",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#00985F",
                     "signatures": null,
                     "targets": [
@@ -477,8 +491,8 @@
             "default": true,
             "category": null,
             "dependencies": [
-                "BytecodePatch",
-                "BytecodePatch"
+                "Patch",
+                "Patch"
             ],
             "compatiblePackages": [
                 {
@@ -486,6 +500,7 @@
                     "name": "Niagara Launcher",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#9FCDFB",
                     "signatures": null,
                     "targets": [
@@ -513,6 +528,7 @@
                     "name": "AllTrails",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#64F67A",
                     "signatures": null,
                     "targets": [
@@ -534,8 +550,8 @@
             "default": true,
             "category": null,
             "dependencies": [
-                "RawResourcePatch",
-                "BytecodePatch"
+                "Patch",
+                "Patch"
             ],
             "compatiblePackages": [
                 {
@@ -543,6 +559,7 @@
                     "name": "Bunpo",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#FDFDFD",
                     "signatures": null,
                     "targets": [
@@ -564,7 +581,7 @@
             "default": true,
             "category": null,
             "dependencies": [
-                "RawResourcePatch"
+                "Patch"
             ],
             "compatiblePackages": [
                 {
@@ -572,6 +589,7 @@
                     "name": "Cake",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#FF4884",
                     "signatures": null,
                     "targets": [
@@ -593,7 +611,7 @@
             "default": true,
             "category": null,
             "dependencies": [
-                "RawResourcePatch"
+                "Patch"
             ],
             "compatiblePackages": [
                 {
@@ -601,6 +619,7 @@
                     "name": "TTMIK Stories",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#F45925",
                     "signatures": null,
                     "targets": [
@@ -628,6 +647,7 @@
                     "name": "AdGuard",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#67B279",
                     "signatures": null,
                     "targets": [
@@ -660,6 +680,7 @@
                     "name": "Avocards",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#13AA52",
                     "signatures": null,
                     "targets": [
@@ -687,6 +708,7 @@
                     "name": "Podcast Addict",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#FD7E14",
                     "signatures": null,
                     "targets": [
@@ -708,8 +730,8 @@
             "default": true,
             "category": null,
             "dependencies": [
-                "RawResourcePatch",
-                "BytecodePatch"
+                "Patch",
+                "Patch"
             ],
             "compatiblePackages": [
                 {
@@ -717,6 +739,7 @@
                     "name": "Bend",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#1674A8",
                     "signatures": null,
                     "targets": [
@@ -744,6 +767,7 @@
                     "name": "Busuu",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#116EEE",
                     "signatures": null,
                     "targets": [
@@ -765,7 +789,7 @@
             "default": true,
             "category": null,
             "dependencies": [
-                "BytecodePatch"
+                "Patch"
             ],
             "compatiblePackages": [
                 {
@@ -773,6 +797,7 @@
                     "name": "Duolingo",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#58CC02",
                     "signatures": null,
                     "targets": [
@@ -807,7 +832,7 @@
             "default": true,
             "category": null,
             "dependencies": [
-                "RawResourcePatch"
+                "Patch"
             ],
             "compatiblePackages": [
                 {
@@ -815,6 +840,7 @@
                     "name": "HelloChinese",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#FFFFFF",
                     "signatures": null,
                     "targets": [
@@ -836,7 +862,7 @@
             "default": true,
             "category": null,
             "dependencies": [
-                "BytecodePatch"
+                "Patch"
             ],
             "compatiblePackages": [
                 {
@@ -844,6 +870,7 @@
                     "name": "CamScanner",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#19BCAA",
                     "signatures": null,
                     "targets": [
@@ -873,6 +900,7 @@
                     "name": "Lyfta",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#000000",
                     "signatures": null,
                     "targets": [
@@ -900,6 +928,7 @@
                     "name": "Merriam-Webster",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#AE0015",
                     "signatures": null,
                     "targets": [
@@ -921,7 +950,7 @@
             "default": true,
             "category": null,
             "dependencies": [
-                "BytecodePatch"
+                "Patch"
             ],
             "compatiblePackages": [
                 {
@@ -929,6 +958,7 @@
                     "name": "Showly",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#F44336",
                     "signatures": null,
                     "targets": [
@@ -956,6 +986,7 @@
                     "name": "World Map Quiz",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#19A2A4",
                     "signatures": null,
                     "targets": [
@@ -977,7 +1008,7 @@
             "default": true,
             "category": null,
             "dependencies": [
-                "BytecodePatch",
+                "Patch",
                 "Disable Pairip license check"
             ],
             "compatiblePackages": [
@@ -986,6 +1017,7 @@
                     "name": "RP Hypertrophy",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#EC0915",
                     "signatures": null,
                     "targets": [
@@ -1013,6 +1045,7 @@
                     "name": "SnoreLab",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#1B5A9A",
                     "signatures": null,
                     "targets": [
@@ -1034,7 +1067,7 @@
             "default": true,
             "category": null,
             "dependencies": [
-                "BytecodePatch"
+                "Patch"
             ],
             "compatiblePackages": [
                 {
@@ -1042,6 +1075,7 @@
                     "name": "ASL Bloom",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#FFCC87",
                     "signatures": null,
                     "targets": [
@@ -1069,6 +1103,7 @@
                     "name": "Sleep as Android",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#80C583",
                     "signatures": null,
                     "targets": [
@@ -1096,6 +1131,7 @@
                     "name": "Wallcraft",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#000000",
                     "signatures": null,
                     "targets": [
@@ -1117,7 +1153,7 @@
             "default": true,
             "category": null,
             "dependencies": [
-                "BytecodePatch"
+                "Patch"
             ],
             "compatiblePackages": [
                 {
@@ -1125,6 +1161,7 @@
                     "name": "Windy",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#9D0300",
                     "signatures": null,
                     "targets": [
@@ -1152,6 +1189,7 @@
                     "name": "Ventusky",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#4D71DE",
                     "signatures": null,
                     "targets": [
@@ -1173,7 +1211,7 @@
             "default": true,
             "category": null,
             "dependencies": [
-                "BytecodePatch"
+                "Patch"
             ],
             "compatiblePackages": [
                 {
@@ -1181,6 +1219,7 @@
                     "name": "Daily Pocket",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#F6F6F6",
                     "signatures": null,
                     "targets": [
@@ -1208,6 +1247,7 @@
                     "name": "Eggbun",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#FBCF3B",
                     "signatures": null,
                     "targets": [
@@ -1229,7 +1269,7 @@
             "default": true,
             "category": null,
             "dependencies": [
-                "RawResourcePatch"
+                "Patch"
             ],
             "compatiblePackages": [
                 {
@@ -1237,6 +1277,7 @@
                     "name": "Lingory",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#8F98FF",
                     "signatures": null,
                     "targets": [
@@ -1258,7 +1299,7 @@
             "default": true,
             "category": null,
             "dependencies": [
-                "RawResourcePatch"
+                "Patch"
             ],
             "compatiblePackages": [
                 {
@@ -1266,6 +1307,7 @@
                     "name": "PyDroid3",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#3776AB",
                     "signatures": null,
                     "targets": [
@@ -1287,7 +1329,7 @@
             "default": true,
             "category": null,
             "dependencies": [
-                "RawResourcePatch"
+                "Patch"
             ],
             "compatiblePackages": [
                 {
@@ -1295,6 +1337,7 @@
                     "name": "Lingodeer",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#38D06C",
                     "signatures": null,
                     "targets": [
@@ -1316,9 +1359,9 @@
             "default": true,
             "category": null,
             "dependencies": [
-                "BytecodePatch",
-                "BytecodePatch",
-                "BytecodePatch"
+                "Patch",
+                "Patch",
+                "Patch"
             ],
             "compatiblePackages": [
                 {
@@ -1326,6 +1369,7 @@
                     "name": "MacroFactor",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#000000",
                     "signatures": null,
                     "targets": [
@@ -1343,6 +1387,7 @@
                     "name": "MacroFactor Workouts",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#000000",
                     "signatures": null,
                     "targets": [
@@ -1370,6 +1415,7 @@
                     "name": "MyFitnessPal",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#0072BC",
                     "signatures": null,
                     "targets": [
@@ -1397,6 +1443,7 @@
                     "name": "Nova Launcher",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#DA4624",
                     "signatures": null,
                     "targets": [
@@ -1424,6 +1471,7 @@
                     "name": "IbisPaint X",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#0B649B",
                     "signatures": null,
                     "targets": [
@@ -1445,7 +1493,7 @@
             "default": true,
             "category": null,
             "dependencies": [
-                "BytecodePatch"
+                "Patch"
             ],
             "compatiblePackages": [
                 {
@@ -1453,6 +1501,7 @@
                     "name": "WPS Office",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#FF430D",
                     "signatures": null,
                     "targets": [
@@ -1474,7 +1523,7 @@
             "default": true,
             "category": null,
             "dependencies": [
-                "BytecodePatch"
+                "Patch"
             ],
             "compatiblePackages": [
                 {
@@ -1482,6 +1531,7 @@
                     "name": "Mimo",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#7E4BDE",
                     "signatures": null,
                     "targets": [
@@ -1503,7 +1553,7 @@
             "default": true,
             "category": null,
             "dependencies": [
-                "BytecodePatch"
+                "Patch"
             ],
             "compatiblePackages": [
                 {
@@ -1511,6 +1561,7 @@
                     "name": "Mirinae",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#87CBC8",
                     "signatures": null,
                     "targets": [
@@ -1532,8 +1583,8 @@
             "default": true,
             "category": null,
             "dependencies": [
-                "RawResourcePatch",
-                "RawResourcePatch"
+                "Patch",
+                "Patch"
             ],
             "compatiblePackages": [
                 {
@@ -1541,6 +1592,7 @@
                     "name": "Ling",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#F8485E",
                     "signatures": null,
                     "targets": [
@@ -1562,7 +1614,7 @@
             "default": true,
             "category": null,
             "dependencies": [
-                "BytecodePatch"
+                "Patch"
             ],
             "compatiblePackages": [
                 {
@@ -1570,6 +1622,7 @@
                     "name": "Xodo",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#C82C40",
                     "signatures": null,
                     "targets": [
@@ -1597,6 +1650,7 @@
                     "name": "Meme Generator",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#C93133",
                     "signatures": null,
                     "targets": [
@@ -1618,7 +1672,7 @@
             "default": true,
             "category": null,
             "dependencies": [
-                "BytecodePatch"
+                "Patch"
             ],
             "compatiblePackages": [
                 {
@@ -1626,6 +1680,7 @@
                     "name": "Smart Launcher",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#000000",
                     "signatures": null,
                     "targets": [
@@ -1653,6 +1708,7 @@
                     "name": "MyExpenses",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#428BCA",
                     "signatures": null,
                     "targets": [
@@ -1680,6 +1736,7 @@
                     "name": "Solid Explorer",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#039BE5",
                     "signatures": null,
                     "targets": [
@@ -1701,8 +1758,8 @@
             "default": true,
             "category": null,
             "dependencies": [
-                "BytecodePatch",
-                "BytecodePatch"
+                "Patch",
+                "Patch"
             ],
             "compatiblePackages": [
                 {
@@ -1710,6 +1767,7 @@
                     "name": "XRecorder",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#F76219",
                     "signatures": null,
                     "targets": [
@@ -1731,7 +1789,7 @@
             "default": true,
             "category": null,
             "dependencies": [
-                "BytecodePatch"
+                "Patch"
             ],
             "compatiblePackages": [
                 {
@@ -1739,6 +1797,7 @@
                     "name": "SoundCloud",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#000000",
                     "signatures": null,
                     "targets": [
@@ -1766,6 +1825,7 @@
                     "name": "Google News",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#4285F4",
                     "signatures": null,
                     "targets": [
@@ -1796,7 +1856,7 @@
             "default": false,
             "category": null,
             "dependencies": [
-                "BytecodePatch"
+                "Patch"
             ],
             "compatiblePackages": [
                 {
@@ -1804,6 +1864,7 @@
                     "name": "Duolingo",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#58CC02",
                     "signatures": null,
                     "targets": [
@@ -1831,6 +1892,7 @@
                     "name": "Prime Video",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#177BCE",
                     "signatures": null,
                     "targets": [
@@ -1858,6 +1920,7 @@
                     "name": "Eggbun",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#FBCF3B",
                     "signatures": null,
                     "targets": [
@@ -1894,6 +1957,7 @@
                     "name": "Instagram",
                     "description": null,
                     "apkFileType": "APKM",
+                    "formFactor": "MOBILE",
                     "appIconColor": null,
                     "signatures": null,
                     "targets": [
@@ -1929,11 +1993,11 @@
             "default": false,
             "category": null,
             "dependencies": [
-                "BytecodePatch",
-                "BytecodePatch",
-                "ResourcePatch",
-                "ResourcePatch",
-                "BytecodePatch"
+                "Patch",
+                "Patch",
+                "Patch",
+                "Patch",
+                "Patch"
             ],
             "compatiblePackages": null,
             "options": []
@@ -1950,6 +2014,7 @@
                     "name": "Proton VPN",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#6D4AFF",
                     "signatures": null,
                     "targets": [
@@ -1971,7 +2036,7 @@
             "default": true,
             "category": null,
             "dependencies": [
-                "BytecodePatch"
+                "Patch"
             ],
             "compatiblePackages": [
                 {
@@ -1979,6 +2044,7 @@
                     "name": "NOMone Desktop",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#52CDFB",
                     "signatures": null,
                     "targets": [
@@ -2013,6 +2079,7 @@
                     "name": "Prime Video",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#177BCE",
                     "signatures": null,
                     "targets": [
@@ -2040,6 +2107,7 @@
                     "name": "Duolingo",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#58CC02",
                     "signatures": null,
                     "targets": [
@@ -2061,7 +2129,7 @@
             "default": true,
             "category": null,
             "dependencies": [
-                "BytecodePatch"
+                "Patch"
             ],
             "compatiblePackages": [
                 {
@@ -2069,6 +2137,7 @@
                     "name": "Prime Video",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#177BCE",
                     "signatures": null,
                     "targets": [
@@ -2090,7 +2159,7 @@
             "default": false,
             "category": null,
             "dependencies": [
-                "BytecodePatch"
+                "Patch"
             ],
             "compatiblePackages": [
                 {
@@ -2098,6 +2167,7 @@
                     "name": "Duolingo",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#58CC02",
                     "signatures": null,
                     "targets": [
@@ -2125,6 +2195,7 @@
                     "name": "Pandora",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#E83040",
                     "signatures": null,
                     "targets": [
@@ -2146,7 +2217,7 @@
             "default": true,
             "category": null,
             "dependencies": [
-                "BytecodePatch"
+                "Patch"
             ],
             "compatiblePackages": [
                 {
@@ -2154,6 +2225,7 @@
                     "name": "Proton VPN",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#6D4AFF",
                     "signatures": null,
                     "targets": [
@@ -2175,7 +2247,7 @@
             "default": true,
             "category": null,
             "dependencies": [
-                "RawResourcePatch"
+                "Patch"
             ],
             "compatiblePackages": [
                 {
@@ -2183,6 +2255,7 @@
                     "name": "SuperChinese",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#F79729",
                     "signatures": null,
                     "targets": [
@@ -2204,7 +2277,7 @@
             "default": true,
             "category": null,
             "dependencies": [
-                "BytecodePatch"
+                "Patch"
             ],
             "compatiblePackages": [
                 {
@@ -2212,6 +2285,7 @@
                     "name": "Proton VPN",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#6D4AFF",
                     "signatures": null,
                     "targets": [
@@ -2241,6 +2315,7 @@
                     "name": "Icon Packer",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#0066FF",
                     "signatures": null,
                     "targets": [
@@ -2262,7 +2337,7 @@
             "default": true,
             "category": null,
             "dependencies": [
-                "RawResourcePatch"
+                "Patch"
             ],
             "compatiblePackages": [
                 {
@@ -2270,6 +2345,7 @@
                     "name": "Lightroom Mobile",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#001D35",
                     "signatures": null,
                     "targets": [
@@ -2291,7 +2367,7 @@
             "default": true,
             "category": null,
             "dependencies": [
-                "BytecodePatch"
+                "Patch"
             ],
             "compatiblePackages": [
                 {
@@ -2299,6 +2375,7 @@
                     "name": "Proton VPN",
                     "description": null,
                     "apkFileType": null,
+                    "formFactor": "MOBILE",
                     "appIconColor": "#6D4AFF",
                     "signatures": null,
                     "targets": [

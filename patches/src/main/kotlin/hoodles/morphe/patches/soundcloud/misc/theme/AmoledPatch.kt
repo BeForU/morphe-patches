@@ -5,14 +5,14 @@
 
 package hoodles.morphe.patches.soundcloud.misc.theme
 
-import app.morphe.patcher.patch.bytecodePatch
-import app.morphe.patcher.patch.resourcePatch
+import app.morphe.patcher.patch.document
+import app.morphe.patcher.patch.patch
 import app.morphe.util.addInstructionsToEnd
 import app.morphe.util.findElementByAttributeValue
 import hoodles.morphe.compatibility.Compat
 import org.w3c.dom.Element
 
-private val bottomBarPatch = bytecodePatch {
+private val bottomBarPatch = patch {
     execute {
         BottomBarCtorFingerprint.method.addInstructionsToEnd("""
             sget p1, Landroid/graphics/Color;->BLACK:I
@@ -22,7 +22,7 @@ private val bottomBarPatch = bytecodePatch {
 }
 
 @Suppress("unused")
-val amoledPatch = resourcePatch(
+val amoledPatch = patch(
     name = "AMOLED dark theme",
     description = "Changes the default dark theme to use true blacks for AMOLED screens.",
     default = false

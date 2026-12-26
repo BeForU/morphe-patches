@@ -6,12 +6,12 @@
 package hoodles.morphe.patches.myexpenses.pro
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
-import app.morphe.patcher.patch.bytecodePatch
-import app.morphe.util.returnEarly
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.returnEarly
 import hoodles.morphe.compatibility.Compat
 
 @Suppress("unused")
-val enableProPatch = bytecodePatch(
+val enableProPatch = patch(
     name = "Enable Pro",
     description = "Enables app features locked behind the subscription paywall."
 ) {

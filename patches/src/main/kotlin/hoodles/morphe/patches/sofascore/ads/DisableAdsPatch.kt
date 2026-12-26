@@ -5,12 +5,12 @@
 
 package hoodles.morphe.patches.sofascore.ads
 
-import app.morphe.patcher.patch.bytecodePatch
-import app.morphe.util.returnEarly
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.returnEarly
 import hoodles.morphe.compatibility.Compat
 
 @Suppress("unused")
-val disableAdsPatch = bytecodePatch(
+val disableAdsPatch = patch(
     name = "Disable ads",
     description = "Disables all ads contained within the UI."
 ) {

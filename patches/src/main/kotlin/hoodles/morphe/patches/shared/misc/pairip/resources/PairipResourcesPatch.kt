@@ -5,24 +5,23 @@
 
 package hoodles.morphe.patches.shared.misc.pairip.resources
 
-import app.morphe.patcher.patch.bytecodePatch
-import app.morphe.patcher.patch.rawResourcePatch
+import app.morphe.patcher.patch.deleteResource
+import app.morphe.patcher.patch.patch
 import java.util.function.Supplier
-import kotlin.io.path.deleteIfExists
 
-internal val mergeDexPatch = bytecodePatch {
+internal val mergeDexPatch = patch {
     dependsOn(extractDexPatch)
 
     extendWithAll { extractedDexStreams.map { Supplier { it } } }
 }
 
-internal val pairipResourcesPatch = rawResourcePatch {
+internal val pairipResourcesPatch = patch {
     // extract then merge embedded DEX files from assets
     dependsOn(mergeDexPatch)
 
     execute {
-        // delete bytecode assets
+        // An on-demand copy can be discarded without removing its original APK entry.
         for (asset in pairipAssets)
-            asset.toPath().deleteIfExists()
+            deleteResource(asset)
     }
 }

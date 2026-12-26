@@ -7,16 +7,17 @@ package hoodles.morphe.patches.duolingo.misc.debug
 
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.PatchException
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.getReference
 import app.morphe.util.addInstructionsToEnd
-import app.morphe.util.getReference
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import hoodles.morphe.compatibility.Compat
 import hoodles.morphe.patches.duolingo.shared.integrity.disableLoginIntegrityPatch
 import hoodles.morphe.util.constructor
 
 @Suppress("Unused")
-val enableDebugModePatch = bytecodePatch(
+val enableDebugModePatch = patch(
     name = "Enable debug mode",
     description = "Enables hidden debug menu in settings.",
     default = false

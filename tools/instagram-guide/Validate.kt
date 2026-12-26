@@ -1,17 +1,20 @@
-import app.morphe.engine.patches.PatchBundleLoader
 import app.morphe.patcher.Patcher
 import app.morphe.patcher.PatcherConfig
 import app.morphe.patcher.apk.ApkMerger
+import app.morphe.patcher.currentPatcherVersion
+import app.morphe.patcher.patch.loadPatchesFromJar
 import java.io.File
+import kotlin.coroutines.EmptyCoroutineContext
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.flow.collect
 
-fun main(args: Array<String>) = runBlocking {
+// Manager's host keeps runBlocking but strips the default-argument overload.
+fun main(args: Array<String>) = runBlocking(EmptyCoroutineContext) {
     require(args.size in 4..5) { "Usage: ValidateKt BUNDLE APK_OR_APKM INSTAGRAM_VERSION OUTPUT_DIR [PIKO_BUNDLE]" }
     val localNames = setOf("Hide swipe up guide", "Disable story tray follow button")
     val pikoNames = setOf("Add settings", "Hide follow button")
     val version = args[2]
-    fun load(file: File, names: Set<String>) = PatchBundleLoader.loadFlat(listOf(file)).filter { patch ->
+    println("ENGINE: $currentPatcherVersion")
+    fun load(file: File, names: Set<String>) = loadPatchesFromJar(setOf(file)).filter { patch ->
         patch.name in names && patch.compatibility.orEmpty().any {
             it.packageName == "com.instagram.android" && it.targets.any { target -> target.version == version }
         }

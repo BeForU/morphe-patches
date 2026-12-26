@@ -6,7 +6,8 @@
 package hoodles.morphe.patches.nomone.misc.telemetry
 
 import app.morphe.patcher.Fingerprint
+import hoodles.morphe.util.stringsContaining
 
 object SendTelemetryEventFingerprint : Fingerprint(
-    strings = listOf("aHR0cHM6Ly8", "bm9tb25lLmNvbS9WUkRlc2t0b3Avdg")
+    strings = stringsContaining("aHR0cHM6Ly8", "bm9tb25lLmNvbS9WUkRlc2t0b3Avdg")
 )

@@ -6,8 +6,9 @@
 package hoodles.morphe.patches.hypertrophy.premium
 
 import app.morphe.patcher.Fingerprint
+import hoodles.morphe.util.stringsContaining
 
 object WebViewClientClassFingerprint : Fingerprint(
     name = "onPageFinished",
-    strings = listOf("webView")
+    strings = stringsContaining("webView")
 )

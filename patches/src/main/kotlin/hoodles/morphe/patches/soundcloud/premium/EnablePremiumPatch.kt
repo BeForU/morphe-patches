@@ -6,7 +6,7 @@
 package hoodles.morphe.patches.soundcloud.premium
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import app.morphe.patches.all.misc.extension.activityOnCreateExtensionHook
 import app.morphe.patches.all.misc.extension.sharedExtensionPatch
 import hoodles.morphe.compatibility.Compat
@@ -16,7 +16,7 @@ private val extensionPatch = sharedExtensionPatch(
     activityOnCreateExtensionHook("/RootActivity;")
 )
 
-val enablePremiumPatch = bytecodePatch(
+val enablePremiumPatch = patch(
     name = "Enable SoundCloud Go",
     description = "Enables app features locked behind the subscription paywall."
 ) {

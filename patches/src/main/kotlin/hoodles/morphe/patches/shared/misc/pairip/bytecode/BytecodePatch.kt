@@ -7,15 +7,16 @@ package hoodles.morphe.patches.shared.misc.pairip.bytecode
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
-import app.morphe.util.returnEarly
+import app.morphe.patcher.util.returnEarly
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
 
-internal fun getBytecodePatch(appName: String) = bytecodePatch {
+internal fun getBytecodePatch(appName: String) = patch {
     execute {
         VMRunnerStaticCtorFingerprint.method.returnEarly()
         VMRunnerInvokeFingerprint.method.returnEarly(null)

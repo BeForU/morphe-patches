@@ -6,19 +6,19 @@
 package hoodles.morphe.patches.xrecorder.pro
 
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.getMutableMethod
+import app.morphe.patcher.util.getReference
+import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.all.misc.fix.changepackageinstaller.changePackageInstallerPatch
 import app.morphe.patches.all.misc.fix.spoofsignature.spoofSignaturePatch
-import app.morphe.util.getMutableMethod
-import app.morphe.util.getReference
-import app.morphe.util.returnEarly
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import hoodles.morphe.compatibility.Compat
 
 @Suppress("unused")
-val enableProPatch = bytecodePatch(
+val enableProPatch = patch(
     name = "Enable Pro"
 ) {
     compatibleWith(Compat.XRECORDER)

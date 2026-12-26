@@ -6,12 +6,12 @@
 package hoodles.morphe.patches.niagara.pro
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import app.morphe.patches.all.misc.fix.changepackageinstaller.changePackageInstallerPatch
 import app.morphe.patches.all.misc.fix.spoofsignature.spoofSignaturePatch
 import hoodles.morphe.compatibility.Compat
 
-val enableProPatch = bytecodePatch(
+val enableProPatch = patch(
     name = "Enable Niagara Pro",
     description = "Enables app features locked behind the subscription paywall."
 ) {

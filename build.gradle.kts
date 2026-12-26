@@ -2,6 +2,15 @@ plugins {
     base
 }
 
+// Keep the generated and handwritten extensions on the same SDK as their stubs.
+subprojects {
+    pluginManager.withPlugin("com.android.application") {
+        extensions.configure<com.android.build.api.dsl.ApplicationExtension> {
+            compileSdk = 36
+        }
+    }
+}
+
 tasks {
     val codeGenPath = project.project("extensions").projectDir.resolve("__generated__")
 
@@ -12,13 +21,13 @@ tasks {
 
     register<GeneratePairipExtensionTask>("codegen") {
         description = "Generates extension modules based on reflection mappings defined in " +
-                "`patches/resources/pairip/[app_name].json`."
+                "`patches/pairip/[app_name].json`."
 
         doFirst {
             codeGenPath.mkdirs()
 
             val isWindows = System.getProperty("os.name").lowercase().contains("win")
-            if (isWindows) {
+            if (isWindows && requiresCaseSensitiveNames()) {
                 val isCaseSensitive = providers.exec {
                     executable("fsutil.exe")
                     args("file", "queryCaseSensitiveInfo", codeGenPath.absolutePath)
@@ -30,7 +39,7 @@ tasks {
                     providers.exec {
                         executable("fsutil.exe")
                         args("file", "setCaseSensitiveInfo", codeGenPath.absolutePath, "enable")
-                    }
+                    }.result.get().assertNormalExitValue()
                 }
             }
         }

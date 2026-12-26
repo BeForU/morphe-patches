@@ -1,8 +1,9 @@
 package hoodles.morphe.patches.superchinese.misc.upsell
 
 import app.morphe.patcher.Fingerprint
+import hoodles.morphe.util.stringsContaining
 
 object UpsellFetchFingerprint : Fingerprint(
     definingClass = "/MainActivity;",
-    strings = listOf("/v2/publicity/index")
+    strings = stringsContaining("/v2/publicity/index")
 )

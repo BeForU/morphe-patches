@@ -9,6 +9,7 @@ import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.opcode
 import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.Opcode
+import hoodles.morphe.util.stringsContaining
 
 object ProTierFingerprint : Fingerprint(
     name = "<clinit>",
@@ -29,6 +30,6 @@ object SubscriptionStateCtorFingerprint : Fingerprint(
         "Lcom/revenuecat/purchases/EntitlementInfo;"
     ),
     classFingerprint = Fingerprint(
-        strings = listOf("SubscriptionState(entitlements=")
+        strings = stringsContaining("SubscriptionState(entitlements=")
     )
 )

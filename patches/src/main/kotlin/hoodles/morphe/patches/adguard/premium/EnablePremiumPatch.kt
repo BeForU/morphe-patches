@@ -6,14 +6,14 @@
 package hoodles.morphe.patches.adguard.premium
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 import hoodles.morphe.compatibility.Compat
 
-val enablePremiumPatch = bytecodePatch(
+val enablePremiumPatch = patch(
     name = "Enable Premium",
     description = "Enables app features locked behind the subscription paywall."
 ) {

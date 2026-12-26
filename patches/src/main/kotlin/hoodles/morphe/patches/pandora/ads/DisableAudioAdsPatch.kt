@@ -5,12 +5,12 @@
 
 package hoodles.morphe.patches.pandora.ads
 
-import app.morphe.patcher.patch.bytecodePatch
-import app.morphe.util.returnEarly
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.returnEarly
 import hoodles.morphe.compatibility.Compat
 
 @Suppress("unused")
-val disableAudioAdsPatch = bytecodePatch(
+val disableAudioAdsPatch = patch(
     name = "Disable ads",
     description = "Disables ads during audio streaming."
 ) {

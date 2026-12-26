@@ -5,13 +5,13 @@
 
 package hoodles.morphe.patches.nomone.misc.telemetry
 
-import app.morphe.patcher.patch.bytecodePatch
-import app.morphe.util.returnEarly
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.returnEarly
 import hoodles.morphe.compatibility.Compat
 import hoodles.morphe.patches.nomone.shared.tamper.disableAntiTamperPatch
 
 @Suppress("unused")
-val disableTelemetryPatch = bytecodePatch(
+val disableTelemetryPatch = patch(
     name = "Disable telemetry",
     description = "Disables event logging sent to the app's custom endpoint."
 ) {

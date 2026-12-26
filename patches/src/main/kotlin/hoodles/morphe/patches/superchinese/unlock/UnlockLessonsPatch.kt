@@ -7,8 +7,8 @@ package hoodles.morphe.patches.superchinese.unlock
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.removeInstruction
-import app.morphe.patcher.patch.bytecodePatch
-import app.morphe.util.returnEarly
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.returnEarly
 import hoodles.morphe.compatibility.Compat
 import hoodles.morphe.patches.superchinese.shared.signature.spoofSignaturePatch
 import hoodles.morphe.util.returnBoxedIntegerEarly
@@ -18,7 +18,7 @@ enum class SmaliType {
 }
 
 @Suppress("unused")
-val unlockLessonsPatch = bytecodePatch(
+val unlockLessonsPatch = patch(
     name = "Unlock all lessons",
     description = "Only unlocks lessons on the client UI! This is useful for pre-downloading content during free trial periods."
 ) {

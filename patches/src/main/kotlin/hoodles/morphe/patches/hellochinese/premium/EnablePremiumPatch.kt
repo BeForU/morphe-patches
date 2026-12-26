@@ -5,9 +5,9 @@
 
 package hoodles.morphe.patches.hellochinese.premium
 
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.all.misc.hex.hexPatch
-import app.morphe.util.returnEarly
 import hoodles.morphe.compatibility.Compat
 import hoodles.morphe.util.requireArm64
 
@@ -22,7 +22,7 @@ private val nativePatch = hexPatch( block = {
 })
 
 @Suppress("unused")
-val enablePremiumPatch = bytecodePatch(
+val enablePremiumPatch = patch(
     name = "Enable Premium",
     description = "Enables app features locked behind the subscription paywall. Requirements: arm64-v8a"
 ) {

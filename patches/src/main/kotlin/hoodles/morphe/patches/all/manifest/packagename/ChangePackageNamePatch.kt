@@ -8,7 +8,8 @@ package hoodles.morphe.patches.all.manifest.packagename
 import app.morphe.patcher.patch.Option
 import app.morphe.patcher.patch.OptionException
 import app.morphe.patcher.patch.booleanOption
-import app.morphe.patcher.patch.resourcePatch
+import app.morphe.patcher.patch.document
+import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.stringOption
 import app.morphe.util.asSequence
 import app.morphe.util.getNode
@@ -35,7 +36,7 @@ fun setOrGetFallbackPackageName(fallbackPackageName: String): String {
     }
 }
 
-val changePackageNamePatch = resourcePatch(
+val changePackageNamePatch = patch(
     name = "Change package name",
     description = "Appends \".morphe\" to the package name by default. " +
             "Changing the package name of the app can lead to unexpected issues.",

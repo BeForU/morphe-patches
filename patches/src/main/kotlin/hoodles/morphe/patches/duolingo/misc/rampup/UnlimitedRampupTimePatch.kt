@@ -1,13 +1,14 @@
 package hoodles.morphe.patches.duolingo.misc.rampup
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.patch
 import hoodles.morphe.compatibility.Compat
 import hoodles.morphe.patches.duolingo.shared.integrity.disableLoginIntegrityPatch
 import hoodles.morphe.util.constructor
 
 @Suppress("unused")
-val unlimitedRampupTimePatch = bytecodePatch(
+val unlimitedRampupTimePatch = patch(
     name = "Unlimited RampUp time",
     description = "The timer for RampUp challenges will never decrease.",
     default = false

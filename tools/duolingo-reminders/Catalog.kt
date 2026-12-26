@@ -1,6 +1,7 @@
-import app.morphe.engine.patches.PatchBundleLoader
+import app.morphe.patcher.currentPatcherVersion
+import app.morphe.patcher.patch.PatchBundleManifest
+import app.morphe.patcher.patch.loadPatchesFromJar
 import java.io.File
-import java.util.jar.JarFile
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
@@ -30,14 +31,16 @@ private fun json(value: Any?): JsonElement = when (value) {
 fun main(args: Array<String>) {
     require(args.size == 3) { "Usage: CatalogKt BUNDLE OUTPUT EXPECTED_VERSION" }
     val bundle = File(args[0])
-    val version = PatchBundleLoader.extractVersion(bundle)
+    val manifest = checkNotNull(PatchBundleManifest.of(bundle)) { "Missing manifest in $bundle" }
+    val version = manifest.version
     check(version == args[2]) { "Expected bundle version ${args[2]}, found $version" }
-    JarFile(bundle).use {
-        check(it.manifest.mainAttributes.getValue("Name") == "Hoodles Morphe Patches (Modded)") {
-            "The bundle must retain its modded display name"
-        }
+    check(manifest.name == "Hoodles Morphe Patches (Modded)") {
+        "The bundle must retain its modded display name"
     }
-    val patches = PatchBundleLoader.loadFlat(listOf(bundle)).sortedWith(
+    check(manifest.patcherVersion != null && manifest.patcherVersion == currentPatcherVersion) {
+        "Bundle targets Patcher ${manifest.patcherVersion}, catalog exporter uses $currentPatcherVersion"
+    }
+    val patches = loadPatchesFromJar(setOf(bundle)).sortedWith(
         compareBy({ it.name ?: "" }, { it.compatibility?.joinToString { c -> c.packageName ?: "" } ?: "" })
     )
     check(patches.isNotEmpty()) { "No public patches loaded from $bundle" }
@@ -60,6 +63,7 @@ fun main(args: Array<String>) {
                         "name" to compatibility.name,
                         "description" to compatibility.description,
                         "apkFileType" to compatibility.apkFileType?.name,
+                        "formFactor" to compatibility.formFactor?.name,
                         "appIconColor" to compatibility.appIconColor?.let { "#%06X".format(it and 0xFFFFFF) },
                         "signatures" to compatibility.signatures,
                         "targets" to compatibility.targets.map { target ->

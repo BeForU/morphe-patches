@@ -6,6 +6,7 @@
 package hoodles.morphe.patches.busuu.premium
 
 import app.morphe.patcher.Fingerprint
+import hoodles.morphe.util.stringsContaining
 
 object IsPremiumFingerprint : Fingerprint(
     name = "isPremium"
@@ -13,12 +14,12 @@ object IsPremiumFingerprint : Fingerprint(
 
 // ApiUser
 object ApiUserToStringFingerprint : Fingerprint(
-    strings = listOf("ApiUser(legacyUid=")
+    strings = stringsContaining("ApiUser(legacyUid=")
 )
 
 // ApiUserAccess
 object ApiUserAccessToStringFingerprint : Fingerprint(
-    strings = listOf("ApiUserAccess(tier=")
+    strings = stringsContaining("ApiUserAccess(tier=")
 )
 object GetTierFingerprint : Fingerprint(
     name = "getTier"
@@ -26,7 +27,7 @@ object GetTierFingerprint : Fingerprint(
 
 // PremiumUser
 object PremiumUserCtorFingerprint : Fingerprint(
-    strings = listOf("legacyId", "name", "avatar", "accessTier")
+    strings = stringsContaining("legacyId", "name", "avatar", "accessTier")
 )
 object GetHasActiveSubscriptionFingerprint : Fingerprint(
     name = "getHasActiveSubscription"

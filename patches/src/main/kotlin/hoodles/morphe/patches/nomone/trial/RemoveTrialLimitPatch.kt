@@ -6,16 +6,16 @@
 package hoodles.morphe.patches.nomone.trial
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.bytecodePatch
-import app.morphe.util.findFreeRegister
-import app.morphe.util.getReference
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.findFreeRegister
+import app.morphe.patcher.util.getReference
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import hoodles.morphe.compatibility.Compat
 import hoodles.morphe.patches.nomone.shared.tamper.disableAntiTamperPatch
 
 @Suppress("unused")
-val removeTrialLimitPatch = bytecodePatch(
+val removeTrialLimitPatch = patch(
     name = "Remove trial limit",
     description = "Removes the imposed 6-hour trial usage limit."
 ) {

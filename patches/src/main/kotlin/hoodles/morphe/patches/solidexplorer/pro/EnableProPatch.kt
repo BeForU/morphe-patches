@@ -5,14 +5,14 @@
 
 package hoodles.morphe.patches.solidexplorer.pro
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.smali.ExternalLabel
 import hoodles.morphe.compatibility.Compat
 
 @Suppress("unused")
-val enableProPatch = bytecodePatch(
+val enableProPatch = patch(
     name = "Enable Pro",
     description = "Enables app features locked behind the subscription paywall."
 ) {
@@ -20,7 +20,7 @@ val enableProPatch = bytecodePatch(
 
     execute {
         LicenseDetailsCtorFingerprint.method.apply {
-            this.addInstructionsWithLabels(
+            this.addInstructions(
                 this.instructions.size - 1,
                 """
                     invoke-virtual {p0}, Lpl/solidexplorer/licensing/LicenseDetails;->adsEnabled()Z

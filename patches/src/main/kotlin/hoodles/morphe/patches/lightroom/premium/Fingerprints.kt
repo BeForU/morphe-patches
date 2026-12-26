@@ -10,10 +10,11 @@ import app.morphe.patcher.InstructionLocation
 import app.morphe.patcher.opcode
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
+import hoodles.morphe.util.stringsContaining
 
 object IsLTPUActiveFingerprint : Fingerprint (
     classFingerprint = Fingerprint(
-        strings = listOf("LTPU test is not enabled for this user, skipping initialization.")
+        strings = stringsContaining("LTPU test is not enabled for this user, skipping initialization.")
     ),
     returnType = "Z",
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),

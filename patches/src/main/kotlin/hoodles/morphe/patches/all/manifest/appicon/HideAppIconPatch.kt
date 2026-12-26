@@ -7,14 +7,15 @@
  */
 package hoodles.morphe.patches.all.manifest.appicon
 
-import app.morphe.patcher.patch.resourcePatch
+import app.morphe.patcher.patch.document
+import app.morphe.patcher.patch.patch
 import app.morphe.util.asSequence
 import app.morphe.util.childElementsSequence
 import org.w3c.dom.Element
 import java.util.logging.Logger
 
 @Suppress("unused")
-val hideAppIconPatch = resourcePatch(
+val hideAppIconPatch = patch(
     name = "Hide app icon",
     description = "Hides the app icon from the Android launcher.",
     default = false

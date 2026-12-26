@@ -5,10 +5,10 @@
 
 package hoodles.morphe.patches.xodo.shared.signature
 
-import app.morphe.patcher.patch.bytecodePatch
-import app.morphe.util.returnEarly
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.returnEarly
 
-val disableSignatureCheckPatch = bytecodePatch{
+val disableSignatureCheckPatch = patch{
     execute {
         SignatureCheckFingerprint.method.returnEarly()
     }

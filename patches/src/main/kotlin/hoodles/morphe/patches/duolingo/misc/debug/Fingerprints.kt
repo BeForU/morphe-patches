@@ -9,9 +9,10 @@ import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.opcode
 import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.Opcode
+import hoodles.morphe.util.stringsContaining
 
 object BuildTargetFieldFingerprint : Fingerprint(
-    strings = listOf("BUILD_TARGET", "debug", "release"),
+    strings = stringsContaining("BUILD_TARGET", "debug", "release"),
     filters = listOf(
         opcode(Opcode.IGET_BOOLEAN),
         opcode(Opcode.IF_EQZ),

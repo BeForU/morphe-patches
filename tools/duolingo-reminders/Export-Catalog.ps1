@@ -1,7 +1,7 @@
 <#
 Export the public patch catalog from an already built Manager bundle.
 Works on Windows and Linux with JDK 21 and Gradle 9.7.1's Kotlin 2.4.0 compiler.
-Only the public, SHA256-pinned desktop runtime is needed; no Maven credentials.
+Run :patches:preparePatcherTools first to resolve the project's Patcher runtime.
 #>
 [CmdletBinding()]
 param(
@@ -10,7 +10,7 @@ param(
     [Parameter(Mandatory)][string]$BundlePath,
     [Parameter(Mandatory)][string]$OutputPath,
     [Parameter(Mandatory)][string]$ExpectedVersion,
-    [string]$DesktopJar
+    [string]$RuntimeDirectory = (Join-Path $PSScriptRoot '../../patches/build/patcher-tools')
 )
 $ErrorActionPreference = 'Stop'
 $executableSuffix = if ([Environment]::OSVersion.Platform -eq [PlatformID]::Win32NT) { '.exe' } else { '' }
@@ -29,18 +29,10 @@ function Invoke-Checked([string]$Executable, [string[]]$Arguments) {
     if ($LASTEXITCODE -ne 0) { throw "$Executable exited with $LASTEXITCODE" }
 }
 try {
-    if ($DesktopJar) {
-        $DesktopJar = (Resolve-Path -LiteralPath $DesktopJar).Path
-    } else {
-        $DesktopJar = Join-Path $work 'morphe-desktop-1.17.0-all.jar'
-        Invoke-WebRequest -Uri 'https://github.com/MorpheApp/morphe-desktop/releases/download/v1.17.0/morphe-desktop-1.17.0-all.jar' -OutFile $DesktopJar
-    }
-    if ((Get-FileHash -LiteralPath $DesktopJar -Algorithm SHA256).Hash -ne '8cf6a9eab4ee9dab146bddc24681897851564f53116baec11f36ba2fa2f589be') {
-        throw 'Unexpected SHA256 for the desktop runtime. Refusing an unverified catalog dependency.'
-    }
+    $runtime = (& (Join-Path $PSScriptRoot '../Get-PatcherRuntime.ps1') $RuntimeDirectory).Classpath
     $catalogJar = Join-Path $work 'catalog.jar'
-    Invoke-Checked $java @('-cp', $compilerClasspath, 'org.jetbrains.kotlin.cli.jvm.K2JVMCompiler', '-no-stdlib', '-no-reflect', '-jvm-target', '17', '-classpath', $DesktopJar, '-d', $catalogJar, (Join-Path $PSScriptRoot 'Catalog.kt'))
-    $catalogClasspath = @($DesktopJar, $catalogJar) -join [IO.Path]::PathSeparator
+    Invoke-Checked $java @('-cp', $compilerClasspath, 'org.jetbrains.kotlin.cli.jvm.K2JVMCompiler', '-no-stdlib', '-no-reflect', '-jvm-target', '17', '-classpath', $runtime, '-d', $catalogJar, (Join-Path $PSScriptRoot 'Catalog.kt'))
+    $catalogClasspath = @($runtime, $catalogJar) -join [IO.Path]::PathSeparator
     Invoke-Checked $java @('-cp', $catalogClasspath, 'CatalogKt', $bundle, [IO.Path]::GetFullPath($OutputPath), $ExpectedVersion)
 }
 finally {

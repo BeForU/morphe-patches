@@ -5,10 +5,10 @@
 
 package hoodles.morphe.patches.wpsoffice.shared.antitamper
 
-import app.morphe.patcher.patch.bytecodePatch
-import app.morphe.util.returnEarly
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.returnEarly
 
-val disableAntiTamperPatch = bytecodePatch {
+val disableAntiTamperPatch = patch {
     execute {
         SecurityCheck1Fingerprint.method.returnEarly()
         SecurityCheck2Fingerprint.method.returnEarly()

@@ -63,6 +63,7 @@ class MergeFixture(unittest.TestCase):
         self.put(self.fork, sync.CUSTOM[3], "custom FIS original identity helpers\n")
         self.put(self.fork, sync.CUSTOM[4], "custom Instagram swipe guide patch\n")
         self.put(self.fork, sync.CUSTOM[5], "custom Instagram story tray follow patch\n")
+        self.put(self.fork, sync.CUSTOM[6], "shared fingerprint string filters\n")
         self.commit(self.fork, "fork customization")
         self.head = command(self.fork, "rev-parse", "HEAD")
         self.plan_path = self.directory / "plan.json"

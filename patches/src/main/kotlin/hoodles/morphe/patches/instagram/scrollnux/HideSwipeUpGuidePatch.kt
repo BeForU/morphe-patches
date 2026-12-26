@@ -7,15 +7,16 @@ import app.morphe.patcher.patch.AppTarget
 import app.morphe.patcher.patch.Compatibility
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.SupportedAbi.ARM64_V8A
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
+import hoodles.morphe.util.stringsContaining
 
 private object DigestGuideFingerprint : Fingerprint(
     returnType = "V",
     parameters = emptyList(),
-    strings = listOf("android_purge_26_q3_ClipsViewerOnboardingNuxController_showOnboardingBounceNuxForDigestCover")
+    strings = stringsContaining("android_purge_26_q3_ClipsViewerOnboardingNuxController_showOnboardingBounceNuxForDigestCover")
 )
 
 private fun Method.calls() = implementation?.instructions
@@ -32,7 +33,7 @@ private object AnimateBounceNuxFingerprint : Fingerprint(
 )
 
 private object ClipsViewPagerFingerprint : Fingerprint(
-    strings = listOf("ClipsViewPagerImpl_getViewAtIndex")
+    strings = stringsContaining("ClipsViewPagerImpl_getViewAtIndex")
 )
 
 private object ScrollForPeekBounceFingerprint : Fingerprint(
@@ -46,7 +47,7 @@ private object ScrollForPeekBounceFingerprint : Fingerprint(
 )
 
 @Suppress("unused")
-val hideSwipeUpGuidePatch = bytecodePatch(
+val hideSwipeUpGuidePatch = patch(
     name = "Hide swipe up guide",
     description = "Hides the viewer's swipe-up onboarding guide and automatic peek/bounce movement, " +
         "while preserving manual swiping between posts and Reels.",

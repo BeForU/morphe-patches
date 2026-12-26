@@ -11,9 +11,10 @@ import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
 import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.Opcode
+import hoodles.morphe.util.stringsContaining
 
 object SetPrimeFromPreferencesFingerprint : Fingerprint(
-    strings = listOf("android.os.SystemProperties"),
+    strings = stringsContaining("android.os.SystemProperties"),
     filters = listOf(
         string("1"),
         literal(0),

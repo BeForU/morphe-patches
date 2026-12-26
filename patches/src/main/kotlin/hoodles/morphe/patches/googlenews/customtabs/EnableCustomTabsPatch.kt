@@ -7,14 +7,15 @@ package hoodles.morphe.patches.googlenews.customtabs
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.returnEarly
 import app.morphe.util.addInstructionsToEnd
-import app.morphe.util.returnEarly
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import hoodles.morphe.compatibility.Compat
 
 @Suppress("unused")
-val EnableCustomTabsPatch = bytecodePatch(
+val EnableCustomTabsPatch = patch(
     name = "Enable custom tabs",
     description = "Open articles using your default browser."
 ) {

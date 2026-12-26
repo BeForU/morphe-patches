@@ -14,8 +14,9 @@ separate action. Both patches are off by default.
 
 ## Use
 
-In Morphe Manager, update the BeForU remote source to **1.47.0-mod.11** or
-import the standalone `dist/instagram-ui-patches-1.1.0.mpp` with
+Use Morphe Patcher **2.9.1** or newer. In Morphe Manager, update the BeForU
+remote source to **1.47.0-mod.12** or import the standalone
+[`instagram-ui-patches-1.1.1.mpp`](../../dist/instagram-ui-patches-1.1.1.mpp) with
 **Sources → + → Local**. Select the original `.apkm`, then select the two
 optional patches alongside the desired Piko patches. Leave **Disable Reels
 scrolling** off to keep manual swiping. To remove the button inside the story
@@ -48,11 +49,13 @@ fingerprint after screen verification.
 
 ## Validation
 
-Both app builds passed patch execution and APK rebuild on Morphe Desktop
-2.9.0-dev.1. The original 458 APKM passed from split merge through APK
+Both app builds passed patch execution and APK rebuild on Morphe Patcher
+2.9.1 with the full mod.12 bundle. The original 458 APKM passed from split merge through APK
 rebuild with Piko 3.13.0 **Add settings** and **Hide follow button** enabled.
 The DEX audit verified all four edited methods and the rest of their classes
-against the original. Screen behavior and installation have not been tested
+against the original. Repeating the 458 test with Piko and Manager 2.12.0's
+JVM host passed the same audit. The standalone 1.1.1 bundle also passed this check on
+the 458 base APK. Screen behavior and installation have not been tested
 on a device.
 
 ### Initial swipe guide release
@@ -80,15 +83,15 @@ Local analysis and patch-engine logs are under ignored `work/instagram/`.
 
 ## Rebuild
 
-Run `Build.ps1` with JDK 21, a Gradle distribution containing Kotlin 2.4,
-Morphe Desktop 1.20.0-dev.3's all-in-one JAR, R8 9.4.34, and Android 36's android.jar:
+Use JDK 21, Gradle 9.7.1, R8 9.4.34 and Android SDK platform 36.
 
 ```powershell
-./tools/instagram-guide/Build.ps1 -JdkHome <jdk> -GradleHome <gradle> `
-  -DesktopJar <desktop.jar> -R8Jar <r8.jar> -AndroidJar <android.jar>
+./gradlew.bat :patches:preparePatcherTools
+./tools/instagram-guide/Build.ps1 -JdkHome $JdkHome -GradleHome $GradleHome `
+  -R8Jar $R8Jar -AndroidJar "$AndroidSdk/platforms/android-36/android.jar"
 ```
 
-Compile `Validate.kt` and `VerifyDex.java` against the Desktop 2.9.0-dev.1
-JAR. Run `ValidateKt BUNDLE APK_OR_APKM INSTAGRAM_VERSION OUTPUT_DIR [PIKO_BUNDLE]`
+Compile `Validate.kt` and `VerifyDex.java` against the JARs in
+`patches/build/patcher-tools`. Run `ValidateKt BUNDLE APK_OR_APKM INSTAGRAM_VERSION OUTPUT_DIR [PIKO_BUNDLE]`
 to rebuild the APK. Run `VerifyDex ORIGINAL_APK PATCHED_APK INSTAGRAM_VERSION`
 on the output to check the four modified methods.

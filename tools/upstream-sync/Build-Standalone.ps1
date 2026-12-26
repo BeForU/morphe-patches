@@ -29,8 +29,6 @@ $planPath = Join-Path $temporaryRoot ('morphe-local-plan-' + [guid]::NewGuid() +
 # incorporates it. The working tree, including local changes, is compiled.
 $plan = [ordered]@{ changed = $true; version = $version; upstream_sha = $head }
 $previousPublicSources = $env:MORPHE_PUBLIC_BUILD_SOURCES
-$previousActor = $env:GITHUB_ACTOR
-$previousToken = $env:GITHUB_TOKEN
 try {
     if ($PublicSourceDependencies) {
         # These are toolchain libraries, not the stopped Hoodles patch source.
@@ -38,9 +36,9 @@ try {
         $sourceRoot = Join-Path $temporaryRoot ('morphe-public-deps-' + [guid]::NewGuid())
         New-Item -ItemType Directory -Path $sourceRoot | Out-Null
         $dependencies = @(
-            @{ name = 'gradle-plugin'; repo = 'morphe-patches-gradle-plugin'; tag = 'v1.3.4'; commit = 'a230c33f7eca1e18b07bf1114ca850421520f98d' },
-            @{ name = 'patcher'; repo = 'morphe-patcher'; tag = 'v1.14.1'; commit = '6f189f9ffb448ae32ceaf6c136c9d84d9a7ed274' },
-            @{ name = 'patches-library'; repo = 'morphe-patches-library'; tag = 'v1.8.0-dev.1'; commit = '30aa492b282cae7f61e88caa8e3099e9952dabbe' }
+            @{ name = 'gradle-plugin'; repo = 'morphe-patches-gradle-plugin'; tag = 'v2.3.1'; commit = 'bd6d385debf7d0f5870987483a9467dfdb5e176d' },
+            @{ name = 'patcher'; repo = 'morphe-patcher'; tag = 'v2.9.1'; commit = '745b7364f1f848a7dbfb97e6d4079f2115ca7c59' },
+            @{ name = 'patches-library'; repo = 'morphe-patches-library'; tag = 'v2.4.1'; commit = '295dd03d1eef0a2a166fa2bdc2672d0e6393220f' }
         )
         foreach ($dependency in $dependencies) {
             $destination = Join-Path $sourceRoot $dependency.name
@@ -50,10 +48,6 @@ try {
             if ($LASTEXITCODE -ne 0 -or $actual -ne $dependency.commit) { throw "Unexpected commit for $($dependency.repo)." }
         }
         $env:MORPHE_PUBLIC_BUILD_SOURCES = $sourceRoot
-        # The official plugin reads these properties eagerly, even though the
-        # source substitutions avoid the authenticated Morphe artifacts.
-        if (-not $env:GITHUB_ACTOR) { $env:GITHUB_ACTOR = 'anonymous' }
-        if (-not $env:GITHUB_TOKEN) { $env:GITHUB_TOKEN = 'anonymous' }
         Write-Output "Pinned public build sources: $sourceRoot"
     }
     $plan | ConvertTo-Json | Set-Content -LiteralPath $planPath -Encoding utf8
@@ -69,6 +63,4 @@ try {
 finally {
     Remove-Item -LiteralPath $planPath -Force -ErrorAction SilentlyContinue
     $env:MORPHE_PUBLIC_BUILD_SOURCES = $previousPublicSources
-    $env:GITHUB_ACTOR = $previousActor
-    $env:GITHUB_TOKEN = $previousToken
 }

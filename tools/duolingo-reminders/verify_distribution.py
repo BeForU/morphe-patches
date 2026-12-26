@@ -55,13 +55,13 @@ def verify(root: Path, loaded_catalog: Path | None = None) -> None:
     metadata = json.loads((root / "patches-bundle.json").read_text(encoding="utf-8-sig"))
     catalog = json.loads((root / "patches-list.json").read_text(encoding="utf-8-sig"))
     upstream = json.loads((root / "tools/duolingo-reminders/upstream.json").read_text(encoding="utf-8"))
+    state = json.loads((root / "tools/upstream-sync/state.json").read_text(encoding="utf-8"))
     version = metadata["version"]
     assert re.fullmatch(r"\d+\.\d+\.\d+", upstream["version"]), "Invalid upstream version"
     assert re.fullmatch(re.escape(upstream["version"]) + r"-mod\.[1-9]\d*", version), (
         "Expected <upstream-version>-mod.<positive-revision>"
     )
     if upstream.get("download_url") is None or upstream.get("sha256") is None:
-        state = json.loads((root / "tools/upstream-sync/state.json").read_text())
         assert state["build_mode"] == "full-source" and not state["release_parity"], (
             "Unreleased upstream commits require a full source build"
         )
@@ -155,6 +155,9 @@ def verify(root: Path, loaded_catalog: Path | None = None) -> None:
         package = next(p for p in patch["compatiblePackages"] if p["packageName"] == "com.duolingo")
         assert [target["version"] for target in package["targets"]] == [app_version]
     bundle = root / relative
+    assert state["version"] == version, "Build state and endpoint versions differ"
+    digest = hashlib.sha256(bundle.read_bytes()).hexdigest()
+    assert state["bundle_sha256"] == digest, "Bundle checksum differs from the recorded build"
     with zipfile.ZipFile(bundle) as archive:
         assert archive.testzip() is None, "Corrupt Manager bundle"
         names = archive.namelist()
@@ -172,6 +175,12 @@ def verify(root: Path, loaded_catalog: Path | None = None) -> None:
             (root / "gradle/libs.versions.toml").read_text(),
         ).group(1)
         assert attributes["Patcher-Version"] == patcher_version, "Bundle API differs from the source dependency"
+        assert not any(name.startswith("app/morphe/patcher/") for name in names), "Patcher must be provided by the host"
+        if state["build_mode"] == "full-source":
+            index = archive.read("META-INF/morphe/patch-classes").decode("utf-8").splitlines()
+            holders = [line for line in index if line and "=" not in line]
+            assert holders and len(holders) == len(set(holders)), "Empty or duplicate patch class index"
+            assert all(name.replace(".", "/") + ".class" in names for name in holders), "Stale patch class index"
         dex_names = [name for name in names if re.fullmatch(r"classes(?:\d+)?\.dex", name)]
         assert "classes.dex" in dex_names
         android_classes: set[str] = set()
@@ -192,7 +201,7 @@ def verify(root: Path, loaded_catalog: Path | None = None) -> None:
         for extension in ("duolingo", "all/microg", "shared"):
             assert archive.read(f"extensions/{extension}.mpe").startswith(b"dex\n")
     print(f"Manager source OK: {version}, {len(patches)} patches, Duolingo {app_version}, {bundle.stat().st_size} bytes")
-    print(f"SHA-256: {hashlib.sha256(bundle.read_bytes()).hexdigest()}")
+    print(f"SHA-256: {digest}")
 
 
 if __name__ == "__main__":

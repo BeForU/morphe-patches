@@ -10,14 +10,15 @@ import app.morphe.patcher.opcode
 import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
+import hoodles.morphe.util.stringsContaining
 
 object SignatureCheckFingerprint : Fingerprint(
-    strings = listOf("user_premium_mode", "user_premium", "SHA-256")
+    strings = stringsContaining("user_premium_mode", "user_premium", "SHA-256")
 )
 
 object PremiumCodeCtorFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.STATIC, AccessFlags.CONSTRUCTOR),
-    strings = listOf("FREE", "PREMIUM", "PREMIUM_PLUS"),
+    strings = stringsContaining("FREE", "PREMIUM", "PREMIUM_PLUS"),
     filters = listOf(
         string("PREMIUM"),
         opcode(Opcode.SPUT_OBJECT)

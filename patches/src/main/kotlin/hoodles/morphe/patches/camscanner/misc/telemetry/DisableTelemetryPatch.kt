@@ -5,14 +5,14 @@
 
 package hoodles.morphe.patches.camscanner.misc.telemetry
 
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.all.misc.fix.changepackageinstaller.changePackageInstallerPatch
 import app.morphe.patches.all.misc.fix.spoofsignature.spoofSignaturePatch
-import app.morphe.util.returnEarly
 import hoodles.morphe.compatibility.Compat
 
 @Suppress("unused")
-val disableTelemetryPatch = bytecodePatch(
+val disableTelemetryPatch = patch(
     name = "Disable telemetry",
     description = "Disables CamScanner's custom telemetry system."
 ) {

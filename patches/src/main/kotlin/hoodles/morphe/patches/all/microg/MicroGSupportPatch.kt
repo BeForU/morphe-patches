@@ -11,10 +11,13 @@ package hoodles.morphe.patches.all.microg
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.classDefForEach
+import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.packageMetadata
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.findMutableMethodOf
+import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.all.misc.extension.ExtensionHook
-import app.morphe.util.findMutableMethodOf
-import app.morphe.util.returnEarly
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction21c
 import com.android.tools.smali.dexlib2.iface.instruction.formats.Instruction21c
@@ -35,7 +38,7 @@ private val microGExtensionPatch = sharedExtensionPatch(
 )
 
 @Suppress("unused")
-val microGSupportPatch = bytecodePatch(
+val microGSupportPatch = patch(
     name = "MicroG integration",
     description = "Allows the app to work without root by using MicroG instead of Google Play Services.",
     default = false

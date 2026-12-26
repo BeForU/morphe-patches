@@ -7,7 +7,8 @@ package hoodles.morphe.patches.protonvpn.lan
 
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.classDefForEach
+import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resource.resourceId
 import com.android.tools.smali.dexlib2.iface.Field
@@ -17,7 +18,7 @@ import hoodles.morphe.compatibility.Compat
 import hoodles.morphe.patches.protonvpn.shared.misc.unlockfeatures.unlockFeaturesPatch
 
 @Suppress("unused")
-val unlockLanConnectionsPatch = bytecodePatch(
+val unlockLanConnectionsPatch = patch(
     name = "Unlock LAN connections",
     description = "Enables the LAN connections feature usually locked behind the Proton Plus paywall."
 ) {

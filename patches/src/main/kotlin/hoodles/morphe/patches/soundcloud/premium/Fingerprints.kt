@@ -7,6 +7,7 @@ package hoodles.morphe.patches.soundcloud.premium
 
 import app.morphe.patcher.Fingerprint
 import com.android.tools.smali.dexlib2.AccessFlags
+import hoodles.morphe.util.stringsContaining
 
 object FeatureConstructorFingerprint : Fingerprint(
     definingClass = "/Feature;",
@@ -33,7 +34,7 @@ object UserConsumerPlanConstructorFingerprint : Fingerprint(
 
 object GetDowngradeTierFingerprint : Fingerprint(
     definingClass = "/ConfigurationSettingsStorage;",
-    strings = listOf("pending_plan_downgrade"),
+    strings = stringsContaining("pending_plan_downgrade"),
     returnType = "/Tier;"
 )
 

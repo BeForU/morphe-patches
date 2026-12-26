@@ -7,12 +7,13 @@ package hoodles.morphe.patches.dailypocket.premium
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
-import app.morphe.patcher.patch.bytecodePatch
-import app.morphe.patcher.patch.rawResourcePatch
+import app.morphe.patcher.patch.listDecodableFiles
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.resourceFile
 import com.android.tools.smali.dexlib2.iface.instruction.formats.Instruction21t
 import hoodles.morphe.compatibility.Compat
 
-private val premiumWidgetPatch = bytecodePatch {
+private val premiumWidgetPatch = patch {
     execute {
         WidgetConfigOnCreateFingerprint.apply {
             val ifIndex = instructionMatches.last().index
@@ -25,7 +26,7 @@ private val premiumWidgetPatch = bytecodePatch {
 }
 
 @Suppress("unused")
-val enablePremiumPatch = rawResourcePatch(
+val enablePremiumPatch = patch(
     name = "Enable Premium",
     description = "Enables app features locked behind the subscription paywall."
 ) {
@@ -34,9 +35,8 @@ val enablePremiumPatch = rawResourcePatch(
     dependsOn(premiumWidgetPatch)
 
     execute {
-        var indexFile = get("assets/www/assets")
-            .listFiles()!!
-            .first { file -> file.name.startsWith("index") && file.extension == "js" }
+        val indexPath = listDecodableFiles("assets/www/assets/index*.js").first()
+        val indexFile = resourceFile(indexPath)
 
         var patchedCode = indexFile.readText().replace(
             Regex("""await [a-zA-Z]+\.asyncNativeStorageGetItem\("isPayment"\)==="true""""),

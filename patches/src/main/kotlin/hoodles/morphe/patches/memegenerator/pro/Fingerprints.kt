@@ -10,11 +10,12 @@ import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
 import com.android.tools.smali.dexlib2.Opcode
+import hoodles.morphe.util.stringsContaining
 
 object IsFreeFingerprint : Fingerprint(
     parameters = listOf("Landroid/content/Context;"),
     returnType = "Ljava/lang/Boolean;",
-    strings = listOf("free")
+    strings = stringsContaining("free")
 )
 
 object IsCacheLicenseValidFingerprint : Fingerprint(
@@ -29,7 +30,7 @@ object IsCacheLicenseValidFingerprint : Fingerprint(
 object GetSignatureFingerprint : Fingerprint(
     parameters = listOf("[B"),
     returnType = "Ljava/lang/String;",
-    strings = listOf("SHA-1")
+    strings = stringsContaining("SHA-1")
 )
 
 object LicenseCheckFingerprint : Fingerprint(

@@ -1,12 +1,12 @@
 package hoodles.morphe.patches.superchinese.misc.upsell
 
-import app.morphe.patcher.patch.bytecodePatch
-import app.morphe.util.returnEarly
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.returnEarly
 import hoodles.morphe.compatibility.Compat
 import hoodles.morphe.patches.superchinese.shared.signature.spoofSignaturePatch
 
 @Suppress("unused")
-val blockLaunchUpsellPatch = bytecodePatch(
+val blockLaunchUpsellPatch = patch(
     name = "Block launch upsell",
     description = "Prevents the premium upsell popup on app launch."
 ) {

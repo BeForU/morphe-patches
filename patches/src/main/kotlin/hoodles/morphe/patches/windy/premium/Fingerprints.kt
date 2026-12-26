@@ -6,9 +6,10 @@
 package hoodles.morphe.patches.windy.premium
 
 import app.morphe.patcher.Fingerprint
+import hoodles.morphe.util.stringsContaining
 
 object IsPremiumForWidgetFingerprint : Fingerprint(
-    strings = listOf("subscription", "", "premium"),
+    strings = stringsContaining("subscription", "", "premium"),
     returnType = "Z"
 )
 

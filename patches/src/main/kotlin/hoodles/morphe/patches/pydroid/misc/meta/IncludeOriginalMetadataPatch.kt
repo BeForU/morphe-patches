@@ -5,7 +5,9 @@
 
 package hoodles.morphe.patches.pydroid.misc.meta
 
-import app.morphe.patcher.patch.rawResourcePatch
+import app.morphe.patcher.patch.decode
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.resourceFile
 import java.io.File
 
 // Okay, so *somewhere* in the original APK the signatures are being checked, causing any call to
@@ -17,9 +19,10 @@ import java.io.File
 //
 // NOTE: Patching will fail silently on a Windows device because of the case-insensitive
 //       filesystem.
-val includeOriginalMetadataPatch = rawResourcePatch {
+val includeOriginalMetadataPatch = patch {
     execute {
-        val metaInf = get("META-INF", true)
+        decode("META-INF")
+        val metaInf = resourceFile("META-INF")
         metaInf.renameTo(File(metaInf.parent, "META-iNF"))
     }
 }

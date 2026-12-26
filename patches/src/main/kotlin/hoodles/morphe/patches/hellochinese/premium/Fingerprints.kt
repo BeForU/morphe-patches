@@ -11,9 +11,10 @@ import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.literal
 import app.morphe.patcher.opcode
 import com.android.tools.smali.dexlib2.Opcode
+import hoodles.morphe.util.stringsContaining
 
 object IsAuthInvalidFingerprint : Fingerprint(
-    strings = listOf("AuthError", "10001", "decode")
+    strings = stringsContaining("AuthError", "10001", "decode")
 )
 
 object IsUserTypeEqual2Fingerprint : Fingerprint(

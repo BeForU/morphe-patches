@@ -12,16 +12,24 @@ For results and limits of APK, bytecode and device checks, see [VALIDATION.md](V
 
 [Validate.kt](Validate.kt) applies all five Duolingo patches and MicroG together
 and writes loaded patch metadata, modified DEX, and compiled resources.
-Extract and decompress `assets/jvm/patcher-host.jar.xz` from the official
-Manager 2.0.0 APK, then compile the validator against that JAR with the same
-Kotlin compiler as the build. Include both the host JAR and Manager APK on the
-runtime classpath; the APK supplies Android framework resources for the engine.
+Use the JARs from `:patches:preparePatcherTools` and the Gradle 9.7.1 compiler.
+Pass the bundle as a file argument so Patcher loads its classes directly.
 
 ```powershell
 $bundleVersion = (Get-Content patches-bundle.json -Raw | ConvertFrom-Json).version
-# Set the paths to your original APK, bundle, runtime, and compiled validator.
-& "$JdkHome/bin/java.exe" -Xmx8g -cp "$hostJar;$managerApk;$validatorJar" ValidateKt `
+$bundle = "dist/patches-$bundleVersion.mpp"
+$tools = (Resolve-Path patches/build/patcher-tools).Path
+$runtime = (Get-ChildItem "$tools/*.jar").FullName -join [IO.Path]::PathSeparator
+$validatorJar = Join-Path $env:TEMP 'duolingo-validator.jar'
+& "$JdkHome/bin/java.exe" -cp "$GradleHome/lib/*" org.jetbrains.kotlin.cli.jvm.K2JVMCompiler `
+    -no-stdlib -no-reflect -jvm-target 17 -classpath $runtime -d $validatorJar `
+    tools/duolingo-reminders/Validate.kt tools/duolingo-reminders/VerifyReminderBytecode.kt `
+    tools/duolingo-reminders/VerifyFirebaseIdentity.kt
+# Set the original base APK path and two fresh temporary directories before running.
+& "$JdkHome/bin/java.exe" -Xmx8g -cp "$runtime;$validatorJar" ValidateKt `
     $bundle $originalBaseApk $temporaryWork $validationOutput SUPER $bundleVersion 6.108.3
+& "$JdkHome/bin/java.exe" -cp "$runtime;$validatorJar" VerifyReminderBytecodeKt $originalBaseApk $validationOutput
+& "$JdkHome/bin/java.exe" -cp "$runtime;$validatorJar" VerifyFirebaseIdentityKt $originalBaseApk $validationOutput
 python tools/duolingo-reminders/verify_distribution.py `
     --loaded-catalog "$validationOutput/bundle-metadata.json"
 ```

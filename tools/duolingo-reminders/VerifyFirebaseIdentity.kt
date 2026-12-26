@@ -1,5 +1,5 @@
 /*
- * Compile against Manager's patcher-host.jar and run:
+ * Compile against the JARs prepared by :patches:preparePatcherTools and run
  * VerifyFirebaseIdentityKt <original.apk> <patched-dex-directory>
  * This independently reads the APK identity and checks only the FIS client's
  * two header hooks, preserving every original instruction, branch and try range.

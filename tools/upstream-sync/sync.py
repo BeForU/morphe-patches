@@ -30,7 +30,8 @@ PIN = "tools/duolingo-reminders/upstream.json"
 COMPAT = "patches/src/main/kotlin/hoodles/morphe/compatibility/Constants.kt"
 PROTECTED = (
     ".github/workflows/", ".releaserc", "README.md", "patches-bundle.json",
-    "patches-list.json", "tools/duolingo-reminders/", "tools/instagram-guide/", "tools/upstream-sync/", "dist/",
+    "patches-list.json", "tools/Get-PatcherRuntime.ps1", "tools/duolingo-reminders/", "tools/instagram-guide/",
+    "tools/upstream-sync/", "dist/",
 )
 CUSTOM = (
     "extensions/duolingo/",
@@ -39,6 +40,7 @@ CUSTOM = (
     "patches/src/main/kotlin/hoodles/morphe/patches/all/microg/FirebaseInstallationsSupportPatch.kt",
     "patches/src/main/kotlin/hoodles/morphe/patches/instagram/scrollnux/HideSwipeUpGuidePatch.kt",
     "patches/src/main/kotlin/hoodles/morphe/patches/instagram/storytray/DisableStoryTrayFollowButtonPatch.kt",
+    "patches/src/main/kotlin/hoodles/morphe/util/FingerprintUtils.kt",
 )
 
 

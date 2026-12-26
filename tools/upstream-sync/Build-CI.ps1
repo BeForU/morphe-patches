@@ -91,8 +91,6 @@ try {
         $fullSourceSucceeded = $false
         if (-not $ReleaseOverlay) {
             try {
-                # GITHUB_TOKEN/GITHUB_ACTOR are inherited from the Actions job;
-                # never persist registry credentials into the repository.
                 $toolchainArguments = @("--max-workers=$MaxWorkers", '-Pkotlin.compiler.execution.strategy=in-process')
                 if ($Java17Home) {
                     $Java17Home = (Resolve-Path -LiteralPath $Java17Home).Path
@@ -101,17 +99,13 @@ try {
                 # Settings discovers generated extension projects during configuration,
                 # so codegen must finish before configuring the bundle build.
                 Invoke-Checked $wrapper (@('codegen', '--no-daemon') + $toolchainArguments)
-                Invoke-Checked $wrapper (@(':patches:buildAndroid', '--no-daemon') + $toolchainArguments)
+                Invoke-Checked $wrapper (@(':patches:buildAndroid', ':patches:preparePatcherTools', '--no-daemon') + $toolchainArguments)
                 $sourceBundle = Join-Path $repo "patches/build/libs/patches-$($plan.version).mpp"
                 if (-not (Test-Path -LiteralPath $sourceBundle)) { throw "Full source build did not produce $sourceBundle" }
                 Copy-Item -LiteralPath $sourceBundle -Destination $bundlePath
                 $exportArguments = @{
                     JdkHome = $JdkHome; GradleHome = $GradleHome; BundlePath = $bundlePath
                     OutputPath = $catalogPath; ExpectedVersion = $plan.version
-                }
-                if ($PublicAssetCache) {
-                    $cachedDesktop = Join-Path $PublicAssetCache 'morphe-desktop-1.17.0-all.jar'
-                    if (Test-Path -LiteralPath $cachedDesktop) { $exportArguments.DesktopJar = $cachedDesktop }
                 }
                 & (Join-Path $repo 'tools/duolingo-reminders/Export-Catalog.ps1') @exportArguments
                 $fullSourceSucceeded = $true
@@ -127,6 +121,7 @@ try {
                 throw 'The local source build or catalog export failed. Upstream release overlay is disabled.'
             }
             Assert-ReleaseParity
+            Invoke-Checked $wrapper @(':patches:preparePatcherTools', '--no-daemon', "--max-workers=$MaxWorkers")
             Write-Output 'Building the verified official-release overlay for this exact upstream commit.'
             $buildArguments = @{
                 JdkHome = $JdkHome; AndroidSdk = $AndroidSdk; GradleHome = $GradleHome
@@ -134,8 +129,6 @@ try {
             }
             if ($PublicAssetCache) {
                 $cachedAssets = @{
-                    DesktopJar = 'morphe-desktop-1.17.0-all.jar'
-                    PatchesLibraryJar = 'morphe-patches-library-1.8.0-dev.1.jar'
                     R8Jar = 'r8-9.4.34.jar'
                     UpstreamBundle = "patches-$($plan.upstream_version).mpp"
                 }

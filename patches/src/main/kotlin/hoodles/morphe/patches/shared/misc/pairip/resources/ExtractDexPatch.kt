@@ -5,22 +5,30 @@
 
 package hoodles.morphe.patches.shared.misc.pairip.resources
 
-import app.morphe.patcher.patch.rawResourcePatch
+import app.morphe.patcher.patch.listApkEntries
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.resourceFile
 import app.morphe.util.toInt
 import hoodles.morphe.util.find
 import java.io.ByteArrayInputStream
-import java.io.File
 
 val ASSET_MAGIC = byteArrayOf(0x00, 0x49, 0x41, 0x50, 0x02)
 val DEX_HEADER = byteArrayOf(0x64, 0x65, 0x78, 0x0a)
 
 val extractedDexStreams: MutableList<ByteArrayInputStream> = mutableListOf()
-val pairipAssets: MutableList<File> = mutableListOf()
+val pairipAssets: MutableList<String> = mutableListOf()
 
-internal val extractDexPatch = rawResourcePatch {
+internal val extractDexPatch = patch {
     execute {
-        val assets = get("assets").listFiles()
-        val dexBlobs = assets?.asSequence()?.mapNotNull { file ->
+        // Archive paths and streams belong only to the current APK.
+        pairipAssets.clear()
+        extractedDexStreams.clear()
+
+        // Only direct children of assets/ are candidates. Nested assets can stay in the APK.
+        val assets = listApkEntries("assets/").asSequence()
+            .filter { '/' !in it.removePrefix("assets/") }
+        val dexBlobs = assets.mapNotNull { path ->
+            val file = resourceFile(path)
             if (!file.isFile)
                 return@mapNotNull null
 
@@ -32,7 +40,7 @@ internal val extractDexPatch = rawResourcePatch {
                 if (bytesRead != ASSET_MAGIC.size || !header.contentEquals(ASSET_MAGIC))
                     return@mapNotNull null
 
-                pairipAssets.add(file)
+                pairipAssets.add(path)
 
                 // load rest of file into memory and search for dex header
                 val contents = stream.readBytes()
@@ -48,6 +56,6 @@ internal val extractDexPatch = rawResourcePatch {
             }
         }
 
-        extractedDexStreams.addAll(dexBlobs?.map { it.inputStream() }?.toList() ?: emptyList())
+        extractedDexStreams.addAll(dexBlobs.map { it.inputStream() })
     }
 }

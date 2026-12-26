@@ -6,7 +6,7 @@
 package hoodles.morphe.patches.macrofactor.premium
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import app.morphe.patches.all.misc.extension.activityOnCreateExtensionHook
 import app.morphe.patches.all.misc.extension.sharedExtensionPatch
 import app.morphe.patches.all.misc.fix.changepackageinstaller.changePackageInstallerPatch
@@ -19,7 +19,7 @@ internal val extensionPatch = sharedExtensionPatch(
     activityOnCreateExtensionHook("/FlutterFragmentActivity;")
 )
 
-val enablePremiumPatch = bytecodePatch(
+val enablePremiumPatch = patch(
     name = "Enable Premium (ROOT)",
     description = "Enables app features locked behind the subscription paywall. Requirements: root mount"
 ) {

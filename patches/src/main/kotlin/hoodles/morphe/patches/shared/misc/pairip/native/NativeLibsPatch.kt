@@ -5,7 +5,8 @@
 
 package hoodles.morphe.patches.shared.misc.pairip.native
 
-import app.morphe.patcher.patch.rawResourcePatch
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.resourceFile
 import app.morphe.util.inputStreamFromBundledResource
 import kotlinx.serialization.json.Json
 import net.fornwall.jelf.ElfFile
@@ -20,11 +21,11 @@ import java.util.zip.GZIPInputStream
 
 private const val apkLibsPath = "lib/arm64-v8a/"
 
-internal fun getNativeLibsPatch(app: String) = rawResourcePatch {
+internal fun getNativeLibsPatch(app: String) = patch {
 
     execute {
         // replace pairipcore with stub
-        val pairipLib = get(apkLibsPath + "libpairipcore.so", true)
+        val pairipLib = resourceFile(apkLibsPath + "libpairipcore.so")
         val stubStream = inputStreamFromBundledResource("pairip", "libpairipcore_stub.so")!!
         stubStream.use { input ->
             pairipLib.outputStream().use { output ->
@@ -37,7 +38,7 @@ internal fun getNativeLibsPatch(app: String) = rawResourcePatch {
             val nativeLibMap = Json.decodeFromString<Map<String, LibPatchInfo>>(json)
 
             for ((libName, data) in nativeLibMap) {
-                val lib = get(apkLibsPath + libName, true)
+                val lib = resourceFile(apkLibsPath + libName)
                 val elf: ElfFile by lazy { ElfFile.from(lib) }
 
                 // decrypt .text
@@ -59,7 +60,7 @@ internal fun getNativeLibsPatch(app: String) = rawResourcePatch {
 
                 // fix GOT
                 if (!data.relocations.isNullOrEmpty()) {
-                    ElfPatcher.init(this)
+                    ElfPatcher.init()
                     val result =
                         ElfPatcher.patch(lib.path, data.relocations.toTypedArray())
                     if (!result)

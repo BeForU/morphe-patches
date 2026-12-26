@@ -5,12 +5,12 @@
 
 package hoodles.morphe.patches.alltrails.pro
 
-import app.morphe.patcher.patch.bytecodePatch
-import app.morphe.util.returnEarly
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.returnEarly
 import hoodles.morphe.compatibility.Compat
 
 @Suppress("unused")
-val enablePremiumPatch = bytecodePatch(
+val enablePremiumPatch = patch(
     name = "Enable Peak membership",
     description = "Enables some app features locked behind the subscription paywall. Not all premium functionality is available."
 ) {

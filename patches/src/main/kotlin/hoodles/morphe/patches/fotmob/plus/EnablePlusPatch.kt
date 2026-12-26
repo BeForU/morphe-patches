@@ -6,8 +6,9 @@
 package hoodles.morphe.patches.fotmob.plus
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.bytecodePatch
-import app.morphe.patcher.patch.resourcePatch
+import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.resourceIds
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.util.proxy.mutableTypes.encodedValue.MutableStringEncodedValue
 import app.morphe.patches.all.misc.extension.activityOnCreateExtensionHook
@@ -23,14 +24,14 @@ val sharedExtensionPatch = sharedExtensionPatch(
 
 var toolbarDrawableId by Delegates.notNull<Long>()
 
-val getToolbarDrawableId = resourcePatch {
+val getToolbarDrawableId = patch {
     execute {
-        toolbarDrawableId = this.resourceIds[ResourceType.DRAWABLE, "ic_fotmob_plus_logo_app_bar"]
+        toolbarDrawableId = resourceIds[ResourceType.DRAWABLE, "ic_fotmob_plus_logo_app_bar"]
     }
 }
 
 @Suppress("unused")
-val enablePlusPatch = bytecodePatch(
+val enablePlusPatch = patch(
     name = "Enable FotMob+",
     description = "Enables app features locked behind the subscription paywall."
 ) {

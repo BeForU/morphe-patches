@@ -6,7 +6,7 @@
 package hoodles.morphe.patches.shared.misc.pairip.native
 
 import android.annotation.SuppressLint
-import app.morphe.patcher.patch.ResourcePatchContext
+import app.morphe.patcher.patch.fileWorkspace
 import app.morphe.util.inputStreamFromBundledResource
 import org.scijava.nativelib.NativeLoader
 import java.io.File
@@ -15,9 +15,9 @@ import java.io.FileOutputStream
 const val NATIVE_DIR_PREFIX = "pairip/native"
 
 object CrossEnvNativeLoader {
-    fun load(libName: String, context: ResourcePatchContext) {
+    fun load(libName: String) {
         val isAndroid = System.getProperty("java.vendor")?.contains("Android", ignoreCase = true) == true
-        if (isAndroid) AndroidLoader.load(libName, context.fileWorkspace) else DesktopLoader.load(libName)
+        if (isAndroid) AndroidLoader.load(libName, fileWorkspace) else DesktopLoader.load(libName)
     }
 }
 

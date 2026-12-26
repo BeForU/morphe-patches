@@ -7,8 +7,10 @@ package hoodles.morphe.patches.all.microg
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.patch.PatchException
-import app.morphe.patcher.patch.bytecodePatch
-import app.morphe.patcher.patch.resourcePatch
+import app.morphe.patcher.patch.classDefBy
+import app.morphe.patcher.patch.document
+import app.morphe.patcher.patch.packageMetadata
+import app.morphe.patcher.patch.patch
 import com.android.tools.smali.dexlib2.analysis.reflection.util.ReflectionUtils.javaToDexName
 import hoodles.morphe.util.getEndEntityCertificate
 import hoodles.morphe.util.isCertMaybeInauthentic
@@ -24,7 +26,7 @@ internal object MicroGMetadata {
 
 private lateinit var mainActivity: String
 
-private val resourceMetadataPatch = resourcePatch {
+private val resourceMetadataPatch = patch {
     execute {
         MicroGMetadata.packageName = packageMetadata.packageName
 
@@ -56,7 +58,7 @@ private val resourceMetadataPatch = resourcePatch {
     }
 }
 
-internal val microGMetadataPatch = bytecodePatch {
+internal val microGMetadataPatch = patch {
     dependsOn(resourceMetadataPatch)
 
     execute {

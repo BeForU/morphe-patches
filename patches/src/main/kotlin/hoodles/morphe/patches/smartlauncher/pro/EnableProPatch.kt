@@ -5,18 +5,19 @@
 
 package hoodles.morphe.patches.smartlauncher.pro
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.classDefBy
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.smali.ExternalLabel
-import app.morphe.util.getReference
 import com.android.tools.smali.dexlib2.iface.instruction.formats.Instruction21c
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import hoodles.morphe.compatibility.Compat
 import hoodles.morphe.patches.smartlauncher.shared.signature.disableSignatureCheckPatch
 
 @Suppress("unused")
-val enableProPatch = bytecodePatch(
+val enableProPatch = patch(
     name = "Enable Pro",
     description = "Enables app features locked behind the subscription paywall."
 ) {
@@ -36,7 +37,7 @@ val enableProPatch = bytecodePatch(
             val itemGetMethod = PurchasableItemGetFingerprint.match(purchasableItemType).originalMethod
 
             // call method to set "lifetime" PurchasableItem to true and trigger access changed intent
-            this.method.addInstructionsWithLabels(
+            this.method.addInstructions(
                 this.method.instructions.size - 1,
                 """
                     sget-object v0, $lifetimeField

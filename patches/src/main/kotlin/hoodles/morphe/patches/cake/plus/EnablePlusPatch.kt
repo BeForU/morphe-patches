@@ -5,13 +5,13 @@
 
 package hoodles.morphe.patches.cake.plus
 
-import app.morphe.patcher.patch.rawResourcePatch
+import app.morphe.patcher.patch.patch
 import hoodles.morphe.compatibility.Compat
 import hoodles.morphe.patches.shared.misc.hermes.hermesPatch
 import hoodles.morphe.util.HermesConstants.RETURN_TRUE
 
 @Suppress("unused")
-val enablePlusPatch = rawResourcePatch(
+val enablePlusPatch = patch(
     name = "Enable Plus",
     description = "Enable Plus membership (not all features are available). Requirements: strict apk version"
 ) {

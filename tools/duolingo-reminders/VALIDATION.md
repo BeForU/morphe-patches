@@ -1,4 +1,21 @@
-# Bundle validation — 2026-12-18
+# Bundle validation — 2026-12-26
+
+## Morphe Patcher 2.9.1 / 1.47.0-mod.12
+
+- Patcher 2.9.1 loaded 81 public patches from the full Android bundle.
+  Both the Maven build and the build from pinned public sources produced
+  the same catalog. The eight coordinator regression scenarios passed.
+- The original Duolingo 6.108.3 base APK matched the SHA-256 recorded below.
+  All five Duolingo patches and MicroG applied together for SUPER and MAX.
+  Each run produced 14 DEX files and a resource APK. Both passed the
+  reminder hook and Firebase identity bytecode audits. The loaded metadata
+  matched the distributed catalog in both runs.
+- Repeating SUPER with the JVM host extracted from the official
+  [Manager 2.12.0 APK](https://github.com/MorpheApp/morphe-manager/releases/tag/v2.12.0)
+  produced 14 byte-for-byte identical DEX files.
+- The [Instagram checks](../instagram-guide/README.md#validation) covered
+  both supported versions. Installation and device behavior remain untested
+  for this bundle.
 
 ## Duolingo 6.108.3 / 1.47.0-mod.10
 

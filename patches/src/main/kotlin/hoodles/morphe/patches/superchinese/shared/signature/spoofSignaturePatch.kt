@@ -1,6 +1,7 @@
 package hoodles.morphe.patches.superchinese.shared.signature
 
-import app.morphe.patcher.patch.rawResourcePatch
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.resourceFile
 import app.morphe.patches.all.misc.fix.spoofsignature.spoofSignaturePatch
 import app.morphe.util.byteArrayOf
 import hoodles.morphe.util.requireArm64
@@ -8,14 +9,14 @@ import net.fornwall.jelf.ElfFile
 import net.fornwall.jelf.ElfSymbol
 import java.io.RandomAccessFile
 
-val spoofSignaturePatch = rawResourcePatch {
+val spoofSignaturePatch = patch {
 
     dependsOn(spoofSignaturePatch)
 
     availability(requireArm64())
 
     execute {
-        val lib = get("lib/arm64-v8a/libSuperChinese.so", true)
+        val lib = resourceFile("lib/arm64-v8a/libSuperChinese.so")
         val elf = ElfFile.from(lib)
 
         val getSignatureInfo = elf.dynamicSymbolTableSection.symbols.first {

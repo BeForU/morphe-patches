@@ -1,5 +1,5 @@
 /*
- * Compile against Morphe's patcher-host.jar (which includes dexlib2), then run
+ * Compile against the JARs prepared by :patches:preparePatcherTools, then run
  * VerifyReminderBytecodeKt <original-base.apk> <patched-dex-output-directory>.
  * This checks the home hook's register lifetime and preservation of the original
  * method. It is a targeted regression audit, not a complete Android verifier.

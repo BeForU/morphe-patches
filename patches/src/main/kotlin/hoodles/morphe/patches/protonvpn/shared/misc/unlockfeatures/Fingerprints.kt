@@ -2,10 +2,11 @@ package hoodles.morphe.patches.protonvpn.shared.misc.unlockfeatures
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.literal
+import hoodles.morphe.util.stringsContaining
 
 object IsPlusMemberFingerprint : Fingerprint(
     classFingerprint = Fingerprint(
-        strings = listOf("VpnUser(userId=", ", subscribed=")
+        strings = stringsContaining("VpnUser(userId=", ", subscribed=")
     ),
     parameters = emptyList(),
     returnType = "Z",

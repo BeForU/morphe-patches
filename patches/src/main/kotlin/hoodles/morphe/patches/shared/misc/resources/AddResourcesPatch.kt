@@ -8,7 +8,9 @@
 
 package hoodles.morphe.patches.shared.misc.resources
 
-import app.morphe.patcher.patch.resourcePatch
+import app.morphe.patcher.patch.document
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.resourceFile
 import app.morphe.util.forEachChildElement
 import app.morphe.util.getNode
 import app.morphe.util.inputStreamFromBundledResource
@@ -70,7 +72,7 @@ internal fun addAppResources(appId: String) {
 /**
  * Add resources such as strings or arrays to the app.
  */
-internal val addResourcesPatch = resourcePatch {
+internal val addResourcesPatch = patch {
     val defaultResourcesAdded = mutableSetOf<String>()
 
     finalize {
@@ -99,7 +101,7 @@ internal val addResourcesPatch = resourcePatch {
             }
 
             srcStream.use {
-                val destFile = this@finalize[destSubPath]
+                val destFile = resourceFile(destSubPath)
                 if (!destFile.exists()) {
                     if (locale.isBuiltInLanguage) {
                         throw IllegalStateException(

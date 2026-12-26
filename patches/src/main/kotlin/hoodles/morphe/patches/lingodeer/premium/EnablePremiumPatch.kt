@@ -7,7 +7,7 @@ package hoodles.morphe.patches.lingodeer.premium
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import com.android.tools.smali.dexlib2.iface.instruction.formats.Instruction35c
 import hoodles.morphe.compatibility.Compat
 import hoodles.morphe.patches.lingodeer.shared.stripPairipPatch
@@ -16,7 +16,7 @@ import hoodles.morphe.util.requireArm64
 import hoodles.morphe.util.requireRootMount
 import java.time.ZonedDateTime
 
-val enablePremiumPatch = bytecodePatch(
+val enablePremiumPatch = patch(
     name = "Enable Premium (ROOT)",
     description = "Enables app features locked behind the subscription paywall."
 ) {

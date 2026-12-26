@@ -6,13 +6,14 @@
 package hoodles.morphe.patches.myexpenses.pro
 
 import app.morphe.patcher.Fingerprint
+import hoodles.morphe.util.stringsContaining
 
 object SetLicenseStatusFingerprint : Fingerprint(
     parameters = listOf("Lorg/totschnig/myexpenses/util/licence/LicenceStatus;"),
-    strings = listOf("null", "Licence")
+    strings = stringsContaining("null", "Licence")
 )
 
 object GetValidUntilFingerprint : Fingerprint(
     returnType = "J",
-    strings = listOf("licence_valid_until")
+    strings = stringsContaining("licence_valid_until")
 )

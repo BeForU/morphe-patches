@@ -7,17 +7,18 @@ package hoodles.morphe.patches.podcastaddict.premium
 
 import app.morphe.patcher.Fingerprint
 import com.android.tools.smali.dexlib2.AccessFlags
+import hoodles.morphe.util.stringsContaining
 
 object HasPremiumFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
     returnType = "Z",
-    strings = listOf("pref_previousTimerUpdate")
+    strings = stringsContaining("pref_previousTimerUpdate")
 )
 
 object IsValidPackageSourceFingerprint : Fingerprint(
-    strings = listOf("PAA", "NULL/NULL - false")
+    strings = stringsContaining("PAA", "NULL/NULL - false")
 )
 
 object IsValidSignatureFingerprint : Fingerprint(
-    strings = listOf("Invalid Signature (",") - Donate: ")
+    strings = stringsContaining("Invalid Signature (",") - Donate: ")
 )

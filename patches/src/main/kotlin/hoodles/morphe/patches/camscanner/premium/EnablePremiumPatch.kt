@@ -5,12 +5,12 @@
 
 package hoodles.morphe.patches.camscanner.premium
 
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.all.misc.fix.spoofsignature.spoofSignaturePatch
-import app.morphe.util.returnEarly
 import hoodles.morphe.compatibility.Compat
 
-val enablePremiumPatch = bytecodePatch(
+val enablePremiumPatch = patch(
     name = "Enable Premium",
     description = "Enables some app features locked behind the subscription paywall. Certain server-side functionality may be unavailable."
 ) {

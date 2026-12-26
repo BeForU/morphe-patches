@@ -17,14 +17,21 @@ import org.gradle.api.tasks.TaskAction
 import java.io.File
 
 abstract class GeneratePairipExtensionTask : DefaultTask() {
+    private val mappings by lazy {
+        project.project("patches").fileTree("pairip") {
+            include("*.json")
+        }.associate { it.nameWithoutExtension to Json.decodeFromString<JavaCodegenData>(it.readText()) }
+    }
+
+    // Each app writes its own stub source tree. Case differences between apps are harmless.
+    fun requiresCaseSensitiveNames(): Boolean = mappings.values.any { data ->
+        val names = data.strings.keys + data.methods.keys
+        names.distinctBy { it.lowercase() }.size != names.size
+    }
 
     @Suppress("NewApi")
     @TaskAction
     fun generate() {
-        val jsonMaps = project.project("patches").fileTree("pairip") {
-            include("*.json")
-        }
-
         val genExtRoot = project.project("extensions").projectDir.resolve("__generated__")
 
         val codeResolver = ResourceCodeResolver("pairip")
@@ -36,10 +43,7 @@ abstract class GeneratePairipExtensionTask : DefaultTask() {
         )
         templateEngine.setTrimControlStructures(true)
 
-        jsonMaps.forEach { file ->
-            val appName = file.nameWithoutExtension
-            val data = Json.decodeFromString<JavaCodegenData>(file.readText())
-
+        mappings.forEach { (appName, data) ->
             // Extension code
             val appExtRoot = genExtRoot.resolve(appName)
             val appExtMain = appExtRoot.resolve("src/main")

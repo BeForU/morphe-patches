@@ -5,12 +5,12 @@
 
 package hoodles.morphe.patches.protonvpn.delay
 
-import app.morphe.patcher.patch.bytecodePatch
-import app.morphe.util.returnEarly
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.returnEarly
 import hoodles.morphe.compatibility.Compat
 
 @Suppress("unused")
-val removeChangeServerDelayPatch = bytecodePatch(
+val removeChangeServerDelayPatch = patch(
     name = "Remove delay",
     description = "Removes the imposed delay when changing VPN servers."
 ) {

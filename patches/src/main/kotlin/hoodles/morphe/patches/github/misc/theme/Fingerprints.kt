@@ -7,10 +7,11 @@ package hoodles.morphe.patches.github.misc.theme
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.methodCall
+import hoodles.morphe.util.stringsContaining
 
 object FunctionalColorsCtorFingerprint : Fingerprint(
     classFingerprint = Fingerprint(
-        strings = listOf("GitHubFunctionalColors(backgroundPrimary=")
+        strings = stringsContaining("GitHubFunctionalColors(backgroundPrimary=")
     ),
     name = "<init>"
 )

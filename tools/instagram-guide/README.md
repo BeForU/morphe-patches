@@ -15,7 +15,7 @@ separate action. Both patches are off by default.
 ## Use
 
 Use Morphe Patcher **2.9.1** or newer. In Morphe Manager, update the BeForU
-remote source to **1.47.0-mod.12** or import the standalone
+remote source to **1.47.0-mod.13** or import the standalone
 [`instagram-ui-patches-1.1.1.mpp`](../../dist/instagram-ui-patches-1.1.1.mpp) with
 **Sources → + → Local**. Select the original `.apkm`, then select the two
 optional patches alongside the desired Piko patches. Leave **Disable Reels
@@ -50,7 +50,7 @@ fingerprint after screen verification.
 ## Validation
 
 Both app builds passed patch execution and APK rebuild on Morphe Patcher
-2.9.1 with the full mod.12 bundle. The original 458 APKM passed from split merge through APK
+2.9.1 with the full migration test bundle. The original 458 APKM passed from split merge through APK
 rebuild with Piko 3.13.0 **Add settings** and **Hide follow button** enabled.
 The DEX audit verified all four edited methods and the rest of their classes
 against the original. Repeating the 458 test with Piko and Manager 2.12.0's

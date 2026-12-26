@@ -1,6 +1,6 @@
 {
     "NOTE": "Generated from all 81 public patches loaded from the distributed bundle.",
-    "version": "1.47.0-mod.12",
+    "version": "1.47.0-mod.13",
     "patches": [
         {
             "name": "AMOLED dark theme",
@@ -275,7 +275,7 @@
                     "signatures": null,
                     "targets": [
                         {
-                            "version": "6.108.3",
+                            "version": "6.109.5",
                             "versionCodes": null,
                             "isExperimental": false,
                             "minSdk": null,
@@ -802,7 +802,7 @@
                     "signatures": null,
                     "targets": [
                         {
-                            "version": "6.108.3",
+                            "version": "6.109.5",
                             "versionCodes": null,
                             "isExperimental": false,
                             "minSdk": null,
@@ -1869,7 +1869,7 @@
                     "signatures": null,
                     "targets": [
                         {
-                            "version": "6.108.3",
+                            "version": "6.109.5",
                             "versionCodes": null,
                             "isExperimental": false,
                             "minSdk": null,
@@ -2112,7 +2112,7 @@
                     "signatures": null,
                     "targets": [
                         {
-                            "version": "6.108.3",
+                            "version": "6.109.5",
                             "versionCodes": null,
                             "isExperimental": false,
                             "minSdk": null,
@@ -2172,7 +2172,7 @@
                     "signatures": null,
                     "targets": [
                         {
-                            "version": "6.108.3",
+                            "version": "6.109.5",
                             "versionCodes": null,
                             "isExperimental": false,
                             "minSdk": null,

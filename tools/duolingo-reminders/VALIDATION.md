@@ -1,6 +1,22 @@
 # Bundle validation — 2026-12-26
 
-## Morphe Patcher 2.9.1 / 1.47.0-mod.12
+## Duolingo 6.109.5 / 1.47.0-mod.13
+
+- The full source bundle targets Morphe Patcher 2.9.1 and contains 81 patches.
+  Its SHA-256 is
+  `d4edcc21836884eec51c4c1d30152469f182b46518fe60d65904bec98c36a327`.
+- The original 6.109.5 base APK matched the SHA-256 recorded below. All five
+  Duolingo patches and MicroG applied together for SUPER and MAX. Each run
+  passed the reminder hook and Firebase identity bytecode audits, and the
+  loaded metadata matched the distribution catalog.
+- Eight reminder coordinator scenarios passed during the full build.
+  Installation and behavior on an Android device were not tested.
+
+## Morphe Patcher 2.9.1 / temporary 6.108.3 build
+
+This was a local experimental bundle labeled 1.47.0-mod.12, SHA-256
+`3128f1412bc303c7b1b7fb124ab1a2396486590cb09dd9b28e8e64fdb2eb12be`.
+The published 1.47.0-mod.12 bundle is the 6.109.5 release documented below.
 
 - Patcher 2.9.1 loaded 81 public patches from the full Android bundle.
   Both the Maven build and the build from pinned public sources produced
@@ -9,13 +25,38 @@
   All five Duolingo patches and MicroG applied together for SUPER and MAX.
   Each run produced 14 DEX files and a resource APK. Both passed the
   reminder hook and Firebase identity bytecode audits. The loaded metadata
-  matched the distributed catalog in both runs.
+  matched that temporary bundle’s catalog in both runs.
 - Repeating SUPER with the JVM host extracted from the official
   [Manager 2.12.0 APK](https://github.com/MorpheApp/morphe-manager/releases/tag/v2.12.0)
   produced 14 byte-for-byte identical DEX files.
 - The [Instagram checks](../instagram-guide/README.md#validation) covered
   both supported versions. Installation and device behavior remain untested
   for this bundle.
+
+## Duolingo 6.109.5 / 1.47.0-mod.12
+
+- The supplied Duolingo 6.109.5 (2520) APKM SHA-256 is
+  `c320b9513a36356ace766a85723a9e4678461ddf98e67ce6de69b3205e0a17eb`,
+  matching APKMirror's published value. Its base APK SHA-256 is
+  `15abfe30b4b055e491fc2800a959cf54c2591cfeec26f29d8c93bc72fbe18b10`.
+  APK signature verification succeeded with certificate SHA-256
+  `1233ff6de4c70ef4d7deae54af15b167fc7cfd2539517bd2175870f3cb771731`,
+  the same certificate verified for the earlier original APK.
+- `dist/patches-1.47.0-mod.12.mpp` SHA-256 is
+  `2722a4204d932203b84ba311aed1e7aed5a4f80c2fd2804f949bb34412af6128`.
+  The complete checkout was built using pinned public Morphe tooling sources,
+  without an upstream Hoodles patch bundle. The resulting catalog contains
+  81 patches, including the mod.11 Instagram patches. Eight reminder
+  coordinator scenarios passed.
+- Manager 2.0.0's JVM patcher applied all five Duolingo patches and
+  MicroG together to the supplied base for SUPER and MAX. Each run serialized
+  35 DEX files and rebuilt resources. Reminder hook and Firebase identity
+  bytecode audits passed for both. Both loaded catalogs match the distribution
+  metadata. Existing fingerprints worked on this APK, so the Duolingo source
+  change updates its declared compatibility version.
+- No Android device was connected. Actual app startup, login, server-side
+  Premium/MAX functions and notification delivery were not tested. The previous
+  local notification background-service limitation below remains.
 
 ## Duolingo 6.108.3 / 1.47.0-mod.10
 

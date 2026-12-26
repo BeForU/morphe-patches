@@ -2,7 +2,7 @@
  * Compile and run ValidateKt with Morphe Patcher and its runtime dependencies.
  * Pass the bundle as an argument and keep it off the Java classpath.
  *   <bundle.mpp> <original-base.apk> <temporary-work-dir> <output-dir> [SUPER|MAX]
- *   [expected-bundle-version=1.47.0-mod.12] [expected-app-version=6.108.3]
+ *   [expected-bundle-version=1.47.0-mod.13] [expected-app-version=6.109.5]
  * The temporary work directory is replaced by Patcher; choose an expendable path.
  * Output contains the public bundle metadata snapshot and serialized patched DEX.
  * The resource APK remains under <temporary-work-dir>/patched/resources.apk.
@@ -29,8 +29,8 @@ fun json(v: Any?): String = when(v) {
 // Manager's host keeps runBlocking but strips the default-argument overload.
 fun main(args: Array<String>) = runBlocking(EmptyCoroutineContext) {
     require(args.size >= 4) { "Expected bundle, original APK, temporary work directory, and output directory" }
-    val expectedBundleVersion = args.getOrElse(5) { "1.47.0-mod.12" }
-    val expectedAppVersion = args.getOrElse(6) { "6.108.3" }
+    val expectedBundleVersion = args.getOrElse(5) { "1.47.0-mod.13" }
+    val expectedAppVersion = args.getOrElse(6) { "6.109.5" }
     val patchJar = File(args[0])
     println("ENGINE: $currentPatcherVersion")
     println("ENGINE CLASS: "+Patcher::class.java.protectionDomain.codeSource.location)
